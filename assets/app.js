@@ -65,7 +65,14 @@
     root.lang = isEn ? 'en' : 'zh-Hant';
     document.title = (isEn && root.dataset.titleEn) ? root.dataset.titleEn : zhTitle;
     if (langBtn) {
-      langBtn.textContent = isEn ? '中' : 'EN';
+      if (langBtn.dataset.langStyle === 'pill') {
+        const zhOpt = langBtn.querySelector('[data-lang-opt="zh"]');
+        const enOpt = langBtn.querySelector('[data-lang-opt="en"]');
+        if (zhOpt) zhOpt.classList.toggle('is-active', !isEn);
+        if (enOpt) enOpt.classList.toggle('is-active', isEn);
+      } else {
+        langBtn.textContent = isEn ? '中' : 'EN';
+      }
       langBtn.setAttribute('aria-pressed', String(isEn));
     }
     if (persist) writeStorage('lang', isEn ? 'en' : 'zh');

@@ -49,12 +49,12 @@
 
         <nav class="cover-nav" aria-label="單封面主導覽">
           <div class="cover-mobile-id" data-en="⊞ MIKI HSIEH · みき">⊞ 謝茗鈞・みき</div>
-          <a href="home.html" data-en="HOME <span class='nav-sub'>01 · OVERVIEW</span>">HOME <span class="nav-sub">01 · 首頁總覽</span></a>
-          <a href="resume.html" data-en="RESUME <span class='nav-sub'>02 · CV &amp; SKILLS</span>">RESUME <span class="nav-sub">02 · 個人履歷</span></a>
-          <a href="projects.html" data-en="PROJECTS <span class='nav-sub'>03 · CSE TOOLING</span>">PROJECTS <span class="nav-sub">03 · 專案作品</span></a>
-          <a href="personal.html" data-en="PERSONAL <span class='nav-sub'>04 · QUANT &amp; APPS</span>">PERSONAL <span class="nav-sub">04 · 個人作品</span></a>
-          <a href="japan.html" data-en="JAPAN <span class='nav-sub'>05 · EXCHANGE &amp; OPS</span>">JAPAN <span class="nav-sub">05 · 日本經歷</span></a>
-          <a href="dishes.html" data-en="DISHES <span class='nav-sub'>06 · CULINARY</span>">DISHES <span class="nav-sub">06 · 特製料理</span></a>
+          <a href="home.html" data-en="HOME">首頁總覽</a>
+          <a href="resume.html" data-en="RESUME">個人履歷</a>
+          <a href="projects.html" data-en="PROJECTS">專案作品</a>
+          <a href="personal.html" data-en="PERSONAL">個人作品</a>
+          <a href="japan.html" data-en="JAPAN">日本經歷</a>
+          <a href="dishes.html" data-en="DISHES">特製料理</a>
         </nav>
       </div>
     </div>
@@ -64,12 +64,15 @@
     </aside>
   </main>
 
-  <!-- Bottom Utility Pill Bar -->
+  <!-- Bottom Utility Bar -->
   <footer class="cover-foot">
-    <div class="cover-pill">
-      <button type="button" id="langToggle" aria-label="切換語言" aria-pressed="false">EN</button>
-      <span class="sep" aria-hidden="true"></span>
-      <a href="https://github.com/miki200211" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    <div class="cover-actions">
+      <button type="button" id="langToggle" class="cover-lang-btn" data-lang-style="pill" aria-label="切換語言 / Switch language" aria-pressed="false">
+        <span class="lang-opt is-active" data-lang-opt="zh">中文</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-opt" data-lang-opt="en">EN</span>
+      </button>
+      <a class="cover-gh-btn" href="https://github.com/miki200211" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
     </div>
     <span class="cover-copy">© <span id="year"></span> <span data-en="MIKI HSIEH · CLEAN FOREST STUDIO">謝茗鈞 MIKI HSIEH</span></span>
   </footer>
