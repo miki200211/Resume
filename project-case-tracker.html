@@ -9,20 +9,20 @@
   <title>售後維修案件追蹤系統 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">跳至主要內容</a>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -45,10 +45,10 @@
         <img class="proj-icon" src="images/icon-case-tracker.png" alt="Case Tracker" />
         <h1 data-en="After-sales Case Tracker">售後案件追蹤系統</h1>
       </div>
-      <p class="one-liner" data-en="An after-sales case tracking system that auto-matches JIRA tickets against the client repair log and routes each case into the right tab for one-click fill-in and upload.">售後維修案件追蹤系統：自動比對 JIRA 案件與客戶系統維修履歷，把每筆案件分流到正確分頁，一鍵回填與上傳。</p>
+      <p class="one-liner" data-en="Stage 03 of the CSE suite — reconciles a full year of JIRA tickets against live client portal logs across 4 tabs, automating 3-day logistics backfill, 4–12 week escalation, and Union-Find group closure.">售後自動化生態系最終站（Stage 03）：整合近一年 JIRA 與客戶履歷跨系統勾稽，透過四大分頁完成 3 日返修物流回填、4–12 週逾期跟催與 Union-Find 保守群組結案。</p>
       <div class="badges">
-        <span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">Selenium</span>
-        <span class="chip">JIRA REST API</span><span class="chip">Tesseract OCR</span><span class="chip" data-en="Multithreading">多執行緒</span>
+        <span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">4-Tab Workbench</span>
+        <span class="chip">Union-Find</span><span class="chip">4×90d Parallel Crawl</span><span class="chip">JIRA REST API</span>
       </div>
     </div>
   </section>
@@ -56,35 +56,222 @@
   <section>
     <div class="wrap">
 
+      <div class="ach ach-4" style="margin-bottom:24px;">
+        <div class="item"><div class="n">4 Tabs</div><div class="t" data-en="3-Day / Closure / Follow-Up / Raw">返修／結案／跟催／原始資料</div></div>
+        <div class="item"><div class="n">Union-Find</div><div class="t" data-en="Conservative multi-unit grouping">同案多機保守優先級分組</div></div>
+        <div class="item"><div class="n">4–12 Wks</div><div class="t" data-en="4-tier overdue loaner follow-up">逾期備機四階自動跟催</div></div>
+        <div class="item"><div class="n">1-Click</div><div class="t" data-en="Group closure &amp; ledger export">批次結案回寫與台帳匯出</div></div>
+      </div>
+
+      <!-- 生態系定位條 -->
+      <nav class="eco-pos-bar" aria-label="售後工具生態系定位">
+        <a href="project-carmax.html" class="eco-pos-item">
+          <span class="eco-pos-tag" data-en="STAGE 01 · LOOP TARGET">STAGE 01 · 閉環回饋</span>
+          <span class="eco-pos-name" data-en="Auto Workflow (Intake)">自動化工作流程（源頭建單）</span>
+        </a>
+        <a href="project-oow.html" class="eco-pos-item">
+          <span class="eco-pos-tag" data-en="STAGE 02 · UPSTREAM">STAGE 02 · 上游串聯</span>
+          <span class="eco-pos-name" data-en="After-sales Process (OOW)">售後流程系統（7 頁中樞）</span>
+        </a>
+        <a href="project-case-tracker.html" class="eco-pos-item is-current">
+          <span class="eco-pos-tag" data-en="● STAGE 03 · CURRENT">● STAGE 03 · 目前頁面</span>
+          <span class="eco-pos-name" data-en="Case Tracker (Closure)">售後案件追蹤（追蹤結案）</span>
+        </a>
+        <a href="project-credential-bridge.html" class="eco-pos-item cobalt">
+          <span class="eco-pos-tag" data-en="BACKBONE · AUTH HUB">BACKBONE · 底層支撐</span>
+          <span class="eco-pos-name" data-en="Credential Bridge (Go)">憑證橋接安全工具</span>
+        </a>
+      </nav>
+
+      <!-- 互動式系統架構圖 -->
       <div class="detail-sec">
-        <h2 data-en="Background & Problem">背景與問題</h2>
-        <p data-en="After-sales repair data lived in two separate systems — JIRA and the client repair log. Every day a specialist had to manually cross-check hundreds of records, fill in shipping tracking numbers, and decide which cases to close or follow up. It was slow and error-prone.">售後維修資料分散在 JIRA 與客戶維修履歷兩套系統。專員每天得人工比對成百上千筆資料、回填收/寄宅配單號、判斷哪些可以結案、哪些要跟催——既耗時又容易漏件、出錯。</p>
+        <h2 data-en="Interactive System Architecture &amp; 4-Tab Flow">互動式系統架構與四分頁連動</h2>
+        <div class="cse-board" data-cse-default="match">
+          <div class="cse-hint-bar">
+            <span class="cse-hint-text">
+              <span class="cse-pulse" aria-hidden="true"></span>
+              <span data-en="Click any processing stage or tab (or use ← / → keys) to inspect how cases are matched and closed.">點擊任一處理核心或分頁（支援 ← / → 鍵），檢視勾稽演算法與跨系統連動</span>
+            </span>
+            <div class="cse-legends">
+              <span class="cse-legend"><i></i><span data-en="Matching &amp; Grouping">爬蟲比對與分組</span></span>
+              <span class="cse-legend"><i class="cobalt"></i><span data-en="4-Tab Workbench">四大作業分頁</span></span>
+            </div>
+          </div>
+
+          <div class="cse-lane">
+            <div class="cse-lane-head">
+              <div class="cse-lane-title-wrap">
+                <span class="cse-lane-badge">INGESTION &amp; MATCHING</span>
+                <span class="cse-lane-title" data-en="Parallel Crawl, Provenance Check &amp; Union-Find Grouping">併發拉取、來源辨識與保守群組分流</span>
+              </div>
+              <span class="cse-lane-note" data-en="Non-blocking first paint · Auto-login portal launcher">不阻塞啟動畫面 · 支援自動解驗證碼開啟網頁</span>
+            </div>
+
+            <div class="cse-flow-3">
+              <button type="button" class="cse-node" data-cse-id="ingest" data-cse-links="match,tab3d" aria-pressed="true">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">ENG-01</span><span class="cse-ic" aria-hidden="true">⚡</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="365d Parallel Crawl &amp; Auth">一年期併發爬蟲與雲端規則</div>
+                <div class="cse-node-sub" data-en="4×90d JIRA threads · 30d portal · Bridge auth">4×90 天併發抓 JIRA · 同步雲端零件與 RMA 規則</div>
+              </button>
+              <div class="cse-arrow" aria-hidden="true">→</div>
+              <button type="button" class="cse-node" data-cse-id="match" data-cse-links="ingest,uf,tab3d" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">ENG-02</span><span class="cse-ic" aria-hidden="true">🧬</span></span><span class="cse-state" data-cse-state>● ACTIVE</span></div>
+                <div class="cse-node-title" data-en="Case-ID &amp; Provenance Match">案件優先比對與來源辨識</div>
+                <div class="cse-node-sub" data-en="Case-ID first · Official prefix verify · Mismatch alert">案號優先對齊 · 辨識官方更新前綴 · 單號異常告警</div>
+              </button>
+              <div class="cse-arrow" aria-hidden="true">→</div>
+              <button type="button" class="cse-node" data-cse-id="uf" data-cse-links="match,tabclose,tabfup" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">ENG-03</span><span class="cse-ic" aria-hidden="true">🔗</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Conservative Union-Find">Union-Find 同案保守分組</div>
+                <div class="cse-node-sub" data-en="Strict Case-ID grouping · Strictest incomplete priority">僅依案號聚合多機工單 · 防重複返修誤併</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="cse-connector" data-en="⇅ In-tab search · 3-second anti-misclick countdown · Standardized writeback &amp; Excel ledger">⇅ 分頁即時搜尋 · 3 秒防誤觸倒數保護 · 一鍵回寫 JIRA 與匯出追蹤台帳</div>
+
+          <div class="cse-lane backbone">
+            <div class="cse-lane-head">
+              <div class="cse-lane-title-wrap">
+                <span class="cse-lane-badge">4-TAB WORKBENCH</span>
+                <span class="cse-lane-title" data-en="Action Tabs: Logistics, Closure, Escalation &amp; Raw">四大作業分頁：物流回填、結案、逾期跟催與原始檢視</span>
+              </div>
+            </div>
+
+            <div class="cse-grid-3">
+              <button type="button" class="cse-node cobalt" data-cse-id="tab3d" data-cse-links="ingest,match" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 01</span><span class="cse-ic" aria-hidden="true">🚚</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="3-Day Repair Logistics">3 日返修物流回填（8 分組）</div>
+                <div class="cse-node-sub" data-en="Inbound/outbound strings · Missing warning · 3s confirm">收寄宅配檢核 · 天數與缺件警告 · 一鍵複製回填</div>
+              </button>
+              <button type="button" class="cse-node cobalt" data-cse-id="tabclose" data-cse-links="uf,tabfup" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 02</span><span class="cse-ic" aria-hidden="true">✅</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Case Closure &amp; RMA Check">結案與異常表偵測（15 類）</div>
+                <div class="cse-node-sub" data-en="Malformed RMA alert · Smart conclusion · Group CLOSED">偵測漏填異常表 · 產出結案語 · 群組批次加 CLOSED</div>
+              </button>
+              <button type="button" class="cse-node cobalt" data-cse-id="tabfup" data-cse-links="uf,tabclose" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 03/04</span><span class="cse-ic" aria-hidden="true">⏰</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="4–12W Follow-Up &amp; Raw">4–12 週跟催與原始台帳</div>
+                <div class="cse-node-sub" data-en="4/6/8/12w tiers · 12w billing · Ledger Excel export">四階備機催收 · 12 週遺失計費 · 完整結案台帳匯出</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="cse-inspector" aria-live="polite">
+            <div class="cse-insp-head">
+              <div class="cse-insp-status"><span data-en="Module Inspector">模組架構解說</span><span>·</span><span data-cse-step>2 / 6</span></div>
+              <div class="cse-insp-nav">
+                <button type="button" class="ctrl-btn" data-cse-prev data-en="← Prev">← 上一模組</button>
+                <button type="button" class="ctrl-btn" data-cse-next data-en="Next →">下一模組 →</button>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="ingest" hidden>
+              <div>
+                <span class="cse-det-badge">ENG-01 · CONCURRENT INGESTION</span>
+                <h3 data-en="Non-Blocking Startup &amp; 365-Day Parallel Crawl">非阻塞啟動與一年期併發爬蟲</h3>
+                <p class="cse-det-lead" data-en="Renders cached data immediately on launch while fetching 4×90-day JIRA chunks and 30-day client logs concurrently.">視窗秒開並載入本地快取，同步透過憑證橋接驗證身分與雲端零件／RMA 規則版本，背景併發更新一年期資料。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>4×90-Day Chunked Crawl:</b> Splits 365 days of JIRA queries across parallel threads, cutting full-year refresh times."><b>4×90 天分片併發：</b>將近一年 JIRA 查詢切分四段平行拉取，搭配 QueueHandler 即時顯示進度。</li>
+                  <li data-en="<b>Auto-Login Portal Launcher:</b> Opens visible browser and automatically solves login captcha for instant backfill."><b>一鍵自動登入網頁：</b>自動開啟客戶端平台並完成驗證碼登入，省去專員重複輸入。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="BACKBONE CONNECTION">底層連動</div><div class="cse-link-v" data-en="Uses Credential Bridge for zero-plaintext auth and shares the Cloud OCR engine &amp; RMA rule tables.">透過憑證橋接安全工具取得權限，並共用雲端 OCR 模組與動態 RMA 規則表。</div></div>
+                <div class="cse-jump-row"><a href="project-credential-bridge.html" class="cse-tool-link" data-en="Credential Bridge →">憑證橋接 →</a><button type="button" class="cse-jump-chip" data-cse-jump="match" data-en="Next: ENG-02 Match →">→ 比對引擎</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="match">
+              <div>
+                <span class="cse-det-badge">ENG-02 · PROVENANCE-AWARE MATCHING</span>
+                <h3 data-en="Case-ID-First &amp; Official Update Provenance">案件編號優先比對與更新來源辨識</h3>
+                <p class="cse-det-lead" data-en="Matches portal rows by Case ID first (surviving plate typos), verifies official supplier-update prefixes, and flags courier tracking mismatches.">優先以案件編號對齊（容錯車牌誤植），並進一步檢查物流單號是否真正由供應商前綴回填，防止假完成。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Provenance Check:</b> Distinguishes dealership raw text from official supplier backfill prefixes so missing updates aren't masked."><b>來源前綴驗證：</b>區分據點自填字串與官方回填前綴，確保未補齊之單號不被誤判為已完成。</li>
+                  <li data-en="<b>Tracking Anomaly Guard:</b> Surfaces red/orange mismatch warnings whenever portal courier numbers conflict with JIRA records."><b>單號衝突告警：</b>比對兩邊宅配單號若不一致即刻標紅提醒，避免寄錯或漏寄。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="UPSTREAM INPUT">上游資料來源</div><div class="cse-link-v" data-en="Matches against the exact Case IDs and plate keys written by Stage 01 (Auto Workflow).">精準對接 Stage 01（自動化工作流程）建單時寫入之案件編號與車牌欄位。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="uf" data-en="Next: ENG-03 Grouping →">→ 保守群組</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="uf" hidden>
+              <div>
+                <span class="cse-det-badge">ENG-03 · UNION-FIND GROUPING</span>
+                <h3 data-en="Conservative Multi-Unit Union-Find Grouping">Union-Find 同案多機保守分組</h3>
+                <p class="cse-det-lead" data-en="Groups multi-unit repairs sharing the same client Case ID under the most conservative incomplete status — while isolating repeat repairs.">將同案件編號的多台裝置工單聚合為一群，取最保守狀態把關結案，同時避免將跨次返修舊單誤併。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Case-ID-Only Unioning:</b> Intentionally excludes historical label chaining so repeat-repair vehicles stay cleanly separated."><b>純案號聚合防誤併：</b>刻意排除舊工單標籤串連，防止「再三返」車輛把歷史已結案與新案混在一起。</li>
+                  <li data-en="<b>Strictest Priority Gate:</b> A group cannot enter Ready-to-Close until every unit inside the case is resolved."><b>最嚴格狀態閘門：</b>同案雙機只要任一筆尚未完工，整組即鎖定不可誤結案。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="CONSUMED BY WORKBENCH">分派至作業分頁</div><div class="cse-link-v" data-en="Routes grouped results cleanly into Tab 02 (Closure) and Tab 03 (Follow-up) for batch action.">將群組化結果分流至結案分頁與跟催分頁，支援整組一鍵同步處理。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="tabclose" data-en="TAB 02: Closure →">→ 結案分頁</button><button type="button" class="cse-jump-chip" data-cse-jump="tabfup" data-en="TAB 03: Follow-up →">→ 跟催分頁</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="tab3d" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 01 · 3-DAY LOGISTICS</span>
+                <h3 data-en="3-Day Repair Logistics &amp; Anomaly Backfill">3 日返修物流回填（8 大狀態分組）</h3>
+                <p class="cse-det-lead" data-en="Organizes logistics backfill into 8 priority groups with automatic day-diff calculation, missing-field banners, and 3-second confirmation.">依待處理優先級自動展開「配件分類／需填單號」群組，雙擊彈窗即可複製標準收寄物流字串並記帳。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>In-Group Strict Tracking Match:</b> Prevents repeat-repair tracking history from leaking into the current repair's backfill text."><b>同組嚴格單號過濾：</b>確保只帶入本案對應之收寄單號，排除舊歷史干擾。</li>
+                  <li data-en="<b>3-Second Countdown Guard:</b> Prevents accidental completion clicks before pasting into the client portal."><b>3 秒防誤觸倒數：</b>確認回填按鈕內建倒數鎖定，降低大量處理時誤按機率。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="OUTPUT">回填與台帳輸出</div><div class="cse-link-v" data-en="Generates standardized portal backfill strings and appends completed logs to the closure Excel ledger.">產出標準化供應商物流字串回填客戶端，並同步寫入結案追蹤台帳。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="tabclose" data-en="Next: TAB 02 Closure →">→ 結案分頁</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="tabclose" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 02 · CASE CLOSURE</span>
+                <h3 data-en="15-Category Closure &amp; Malformed RMA Detection">15 類智慧結案與異常表偵測</h3>
+                <p class="cse-det-lead" data-en="Parses RMA engineering pipe tables against cloud rules to generate standardized closure conclusions and batch-stamp CLOSED across grouped tickets.">自動解析工程 RMA 表格並套用雲端結論規則，偵測格式錯誤或異常紅字項目，支援群組一鍵結案與貼標。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Malformed Table Alert:</b> Flags missing RMA table headers in red before specialists copy incomplete conclusions."><b>異常表主動攔截：</b>若工程端填寫格式缺漏表頭，直接歸入紅標警示群組避免錯誤結案。</li>
+                  <li data-en="<b>Preventive Replacement Phrasing:</b> Automatically softens wording to preventive replacement when normal test results accompany part swaps."><b>智慧語意轉換：</b>偵測「原機測試正常」卻有換件時，自動改寫為預防性更換，並一鍵替群組所有工單加上 CLOSED 標籤。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="CLOSED-LOOP TO STAGE 01">閉環回饋至 Stage 01</div><div class="cse-link-v" data-en="Stamping CLOSED on JIRA feeds straight back into Stage 01's 4-layer filter so completed cases are never re-filed.">於 JIRA 寫入結案留言與 CLOSED 標籤後，Stage 01 建單過濾器會自動排除該案，形成完整生命週期閉環。</div></div>
+                <div class="cse-jump-row"><a href="project-carmax.html" class="cse-tool-link primary" data-en="Loop: Stage 01 Intake ↺">回到 Stage 01 ↺</a><button type="button" class="cse-jump-chip" data-cse-jump="tabfup" data-en="Next: TAB 03/04 →">→ 跟催與台帳</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="tabfup" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 03 &amp; 04 · ESCALATION &amp; LEDGER</span>
+                <h3 data-en="4–12 Week Tiered Follow-Up &amp; Raw Data Ledger">4–12 週階梯跟催與原始台帳匯出</h3>
+                <p class="cse-det-lead" data-en="Tracks unreturned swap units across 4, 6, 8, and 12-week buckets — shifting to lost-unit billing at 12 weeks and exporting clean Excel ledgers.">針對在途未歸還備機依 4 / 6 / 8 / 12 週分層催收，並透過色標區分當週是否已完成跟催與批次回寫 JIRA。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>12-Week Lost-Unit Escalation:</b> Automatically switches reminder text to a 3-month lost-part billing notice for OOW handoff."><b>12 週遺失轉計費：</b>逾期滿三個月自動切換為遺失計費通知範本，與 Stage 02 保外報價無縫銜接。</li>
+                  <li data-en="<b>In-Tab Search &amp; Ledger Export:</b> Instantly jumps to any plate/JIRA/Case # and exports structured Excel closure reports (with OOW flag)."><b>分頁快搜與台帳匯出：</b>支援即時搜尋定位與匯出含 OOW 標記之結構化 Excel 結案報表。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="LINK WITH STAGE 02">與售後流程系統連動</div><div class="cse-link-v" data-en="Coordinates OOW lost-part quoting and mirrors Stage 02's OOW progress records into the final closure ledger.">協調 Stage 02 處理逾期未還遺失報價，並將 OOW 標記彙整進最終結案總表。</div></div>
+                <div class="cse-jump-row"><a href="project-oow.html" class="cse-tool-link" data-en="Stage 02: OOW Hub →">前往 Stage 02 →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="detail-sec">
-        <h2 data-en="Solution">解決方案</h2>
-        <p data-en="A Tkinter desktop tool that scrapes both systems, classifies every case into four tabs, and lets the specialist fill in or upload to JIRA with one click. It is split into three layers: UI, a data-processing layer, and the spiders.">一套 Tkinter 桌面工具：自動爬取兩邊資料、把每筆案件智慧分類到四大分頁，專員一鍵即可回填或上傳 JIRA。系統分為三層：介面層、資料處理層、資料爬取層。</p>
+        <h2 data-en="Key Engineering Highlights">核心工程亮點</h2>
         <ul class="feat-list">
-          <li><b data-en="UI layer">介面層</b><span data-en="Four tabs — 3-day repair / closure / follow-up / raw data — with double-click pop-ups, copy, and one-click JIRA upload.">四大分頁：3 日返修 / 結案 / 跟催 / 原始資料；支援雙擊彈窗、複製、一鍵上傳 JIRA。</span></li>
-          <li><b data-en="Data layer">資料處理層</b><span data-en="Cleans and normalizes raw data, classifies and groups cases, and auto-generates the standardized fill-in text.">清洗與正規化原始資料、分類與分組案件，並自動產生回填用的標準化字串。</span></li>
-          <li><b data-en="Spider layer">爬取層</b><span data-en="JIRA REST API pulls a year of cases; Selenium logs into client system and downloads the repair log (with OCR captcha solving).">JIRA REST API 抓取近一年案件；Selenium 登入客戶系統下載維修履歷（含 OCR 驗證碼辨識）。</span></li>
+          <li><b data-en="Provenance-aware matching prevents false completion">來源感知比對杜絕假結案</b><span data-en="Matches by Case ID first and checks official supplier backfill prefixes so dealership placeholder notes never hide pending courier updates.">先以案號對齊再驗證官方更新前綴，並主動標記兩端宅配單號衝突，避免漏填或錯填造成客訴。</span></li>
+          <li><b data-en="Conservative Union-Find without historical cross-contamination">純案號 Union-Find 防誤併機制</b><span data-en="Groups multi-unit tickets strictly by Case ID to prevent repeat-repair vehicles from merging old closed history into active cases.">以案件編號為唯一聚合鍵，排除跨次返修舊單干擾，同時確保多機案件全員完工才放行結案。</span></li>
+          <li><b data-en="Safety-first batch writebacks &amp; 4-tier loaner SLA">防呆批次寫入與備機逾期治理</b><span data-en="3-second confirmation countdowns guard JIRA batch closures, while 4–12 week tiered color buckets keep overdue loaner units under control.">3 秒防誤觸倒數保護批次結案動作，4–12 週分層跟催則完整補齊備機回收與逾期計費的最後一哩路。</span></li>
         </ul>
-      </div>
-
-      <div class="detail-sec">
-        <h2 data-en="Technical Highlights">技術亮點</h2>
-        <ul class="feat-list">
-          <li><b data-en="Smart classification by key intersection">以關鍵欄位交集做智慧分類</b><span data-en="Uses (plate, inbound tracking no., outbound tracking no.) as a key to intersect JIRA and the repair log, routing cases into 3-day repair / closure / follow-up.">以（車牌、收到宅配單號、寄出宅配單號）為 Key，交集比對 JIRA 與維修履歷，自動分流到 3 日返修 / 結案 / 跟催。</span></li>
-          <li><b data-en="Union-Find grouping">Union-Find 群組綁定</b><span data-en="Merges multiple JIRA tickets that share labels or the same customer car number into one group, so a whole group is closed or followed up together — no missed tickets.">用併查集把 Labels 互相引用或客戶車號相同的多張 JIRA 單合併成一組，讓同群組一起結案 / 跟催，避免漏件。</span></li>
-          <li><b data-en="Regex text extraction">智慧文本萃取（預編譯 Regex）</b><span data-en="Pre-compiled regular expressions precisely pull tracking numbers, software versions and RMA analysis results out of messy JIRA comments.">大量預編譯正規表達式，從雜亂的 JIRA 留言中精準抽取宅配單號、軟體版本、RMA 分析結果。</span></li>
-          <li><b data-en="Async spiders + live log">非同步爬蟲 + 即時日誌</b><span data-en="Spiders run on background threads so the GUI never freezes; a QueueHandler streams worker logs into the GUI in real time.">爬蟲走背景執行緒，GUI 不卡死；QueueHandler 把背景執行緒的日誌即時送進 GUI 視窗。</span></li>
-          <li><b data-en="Headless OCR tuning">無頭模式 OCR 優化</b><span data-en="In headless mode, low render scale broke captcha reading; forcing a 2× device scale plus a Tesseract character whitelist greatly raised accuracy.">無頭模式下渲染比例太小導致驗證碼辨識失敗；強制 2 倍縮放 + Tesseract 字元白名單，大幅提升辨識率。</span></li>
-        </ul>
-      </div>
-
-      <div class="detail-sec">
-        <h2 data-en="Outcome">成果</h2>
-        <p data-en="The tool replaced a tedious manual cross-check with automatic classification and one-click actions, cutting handling time dramatically and reducing missed or mis-filed cases.">把原本繁瑣的人工比對換成自動分類與一鍵操作，大幅縮短處理時間，並降低漏件與人為歸檔錯誤。</p>
       </div>
 
       <div class="prevnext">

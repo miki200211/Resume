@@ -35,7 +35,7 @@
     const scheme = t === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', scheme);
     if (colorSchemeMeta) colorSchemeMeta.content = scheme;
-    if (themeColorMeta) themeColorMeta.content = scheme === 'light' ? '#f6f9f5' : '#111612';
+    if (themeColorMeta) themeColorMeta.content = scheme === 'light' ? '#F8FAF9' : '#111414';
     if (themeBtn) {
       themeBtn.innerHTML = scheme === 'dark' ? sunSvg : moonSvg;
       themeBtn.setAttribute('aria-pressed', String(scheme === 'light'));
@@ -84,14 +84,21 @@
   /* ---- 手機選單 ---- */
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
+  let closeMobileMenu = null;
   if (navToggle && navLinks) {
     const setMenuOpen = (open) => {
       navLinks.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', String(open));
     };
+    closeMobileMenu = () => setMenuOpen(false);
     navToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
     navLinks.querySelectorAll('a').forEach(a =>
       a.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
         setMenuOpen(false);
@@ -101,11 +108,21 @@
   }
 
   /* ---- 目前頁面高亮 ---- */
-  const here = location.pathname.split('/').pop() || 'index.html';
+  const rawPage = decodeURIComponent(location.pathname).replace(/\\/g, '/').split('/').pop() || 'index.html';
+  const here = rawPage.includes('.') ? rawPage : (rawPage + '.html');
+  const parentNavMap = {
+    'project-case-tracker.html': 'projects.html',
+    'project-carmax.html': 'projects.html',
+    'project-oow.html': 'projects.html',
+    'project-credential-bridge.html': 'projects.html',
+    'project-stock.html': 'personal.html',
+    'project-crypto-dashboard.html': 'personal.html'
+  };
+  const activeTarget = parentNavMap[here] || here;
   document.querySelectorAll('.nav-links a').forEach(a => {
-    if (a.getAttribute('href') === here) {
+    if (a.getAttribute('href') === activeTarget) {
       a.classList.add('active');
-      a.setAttribute('aria-current', 'page');
+      a.setAttribute('aria-current', activeTarget === here ? 'page' : 'true');
     }
   });
 
@@ -129,7 +146,7 @@
   window.openCertModal = function (src, alt) {
     if (!modal || !modalImg) return;
     modalImg.src = src;
-    if (alt) modalImg.alt = alt;
+    modalImg.alt = alt || '';
     if (typeof modal.showModal === 'function') {
       if (!modal.open) modal.showModal();
     } else {
@@ -147,19 +164,138 @@
     });
   });
 
-  /* ---- 進場動畫（尊重 prefers-reduced-motion）---- */
+  /* ---- 進場動畫（首屏即時顯示、離屏輕量淡入，完成後釋放 transition 保持 120ms hover）---- */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = document.querySelectorAll('.reveal');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (reducedMotion) {
     revealEls.forEach(el => el.classList.add('in'));
   } else {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
+          const target = e.target;
+          target.classList.add('revealing', 'in');
+          io.unobserve(target);
+          setTimeout(() => target.classList.remove('revealing'), 260);
         }
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => io.observe(el));
+    }, { threshold: 0.03, rootMargin: '0px 0px -24px 0px' });
+
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96) {
+        el.classList.add('in');
+      } else {
+        io.observe(el);
+      }
+    });
   }
+
+  /* ---- 零延遲換頁輔助（HTTP 走原生 @view-transition + speculationrules，file:// 走 GPU 輕量淡入）---- */
+  try { sessionStorage.removeItem('miki_nav_wipe'); } catch { /* ignore */ }
+  if (!reducedMotion) {
+    try {
+      if (sessionStorage.getItem('miki_file_nav') === '1') {
+        sessionStorage.removeItem('miki_file_nav');
+        root.dataset.fileNav = '1';
+        setTimeout(() => { delete root.dataset.fileNav; }, 240);
+      }
+    } catch { /* ignore */ }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || a.target === '_blank' || a.hasAttribute('download')) return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(a.href, location.href);
+    } catch {
+      return;
+    }
+    if (targetUrl.origin !== location.origin) return;
+
+    const sameDoc = targetUrl.pathname === location.pathname && targetUrl.search === location.search;
+    if (sameDoc && !targetUrl.hash) {
+      e.preventDefault();
+      if (closeMobileMenu) closeMobileMenu();
+      return;
+    }
+
+    if (!sameDoc && !reducedMotion && location.protocol === 'file:') {
+      try { sessionStorage.setItem('miki_file_nav', '1'); } catch { /* ignore */ }
+    }
+  });
+
+  /* ---- 互動式架構與生態系連動面板 (.cse-board) ---- */
+  document.querySelectorAll('.cse-board[data-cse-default]').forEach(board => {
+    const nodes = Array.from(board.querySelectorAll('.cse-node[data-cse-id]'));
+    const panes = Array.from(board.querySelectorAll('.cse-pane[data-cse-pane]'));
+    const stepEl = board.querySelector('[data-cse-step]');
+    const prevBtn = board.querySelector('[data-cse-prev]');
+    const nextBtn = board.querySelector('[data-cse-next]');
+    if (!nodes.length || !panes.length) return;
+
+    const order = nodes.map(n => n.dataset.cseId);
+    let current = board.dataset.cseDefault;
+    if (!order.includes(current)) current = order[0];
+
+    function selectNode(id, shouldFocus) {
+      if (!order.includes(id)) return;
+      current = id;
+      const activeBtn = nodes.find(n => n.dataset.cseId === id);
+      const linked = activeBtn && activeBtn.dataset.cseLinks
+        ? activeBtn.dataset.cseLinks.split(',').map(s => s.trim())
+        : [];
+
+      nodes.forEach(n => {
+        const nid = n.dataset.cseId;
+        const isAct = nid === id;
+        const isLnk = !isAct && linked.includes(nid);
+        n.classList.toggle('is-active', isAct);
+        n.classList.toggle('is-linked', isLnk);
+        n.setAttribute('aria-pressed', String(isAct));
+      });
+
+      panes.forEach(p => {
+        p.hidden = p.dataset.csePane !== id;
+      });
+
+      if (stepEl) {
+        stepEl.textContent = (order.indexOf(id) + 1) + ' / ' + order.length;
+      }
+      if (shouldFocus && activeBtn) activeBtn.focus();
+    }
+
+    nodes.forEach(n => n.addEventListener('click', () => selectNode(n.dataset.cseId, false)));
+    board.querySelectorAll('[data-cse-jump]').forEach(btn => {
+      btn.addEventListener('click', () => selectNode(btn.dataset.cseJump, false));
+    });
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const idx = (order.indexOf(current) - 1 + order.length) % order.length;
+        selectNode(order[idx], false);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const idx = (order.indexOf(current) + 1) % order.length;
+        selectNode(order[idx], false);
+      });
+    }
+    board.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (!e.target || !e.target.classList || !e.target.classList.contains('cse-node')) return;
+      e.preventDefault();
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const idx = (order.indexOf(current) + delta + order.length) % order.length;
+      selectNode(order[idx], true);
+    });
+
+    selectNode(current, false);
+  });
 })();

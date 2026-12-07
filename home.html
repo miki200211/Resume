@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!-- 首頁 / Landing：Clean Forest Studio 編輯式首頁。點卡片進入「履歷 / 專案成果 / 個人作品」三大層。 -->
+<html lang="zh-Hant" data-theme="dark" data-title-en="Miki Hsieh — Portfolio">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <script>try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="color-scheme"]').content=t;}catch(e){}</script>
+  <title>謝茗鈞 Miki Hsieh — 個人網站</title>
+  <meta name="description" content="謝茗鈞 Miki Hsieh 個人網站：客戶服務工程 × 自動化工具開發 × Android 工具開發。履歷、專案成果、個人作品。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="theme-color" content="#111414" />
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-en="Skip to main content">跳至主要內容</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="主導覽列">
+        <a href="home.html" data-en="Home">首頁</a>
+        <a href="resume.html" data-en="Resume">履歷</a>
+        <a href="projects.html" data-en="Projects">專案作品</a>
+        <a href="personal.html" data-en="Personal">個人作品</a>
+        <a href="japan.html" data-en="Japan Experience">日本經歷</a>
+        <a href="dishes.html" data-en="Miki's Dishes">Miki 特製料理</a>
+      </nav>
+      <div class="controls">
+        <button class="ctrl-btn" id="langToggle" aria-label="切換語言" aria-pressed="false">EN</button>
+        <button class="ctrl-btn" id="themeToggle" aria-label="切換主題" aria-pressed="false">☀</button>
+        <button class="ctrl-btn nav-toggle" id="navToggle" aria-label="選單" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <!-- EDITORIAL HERO -->
+  <section class="hero-editorial">
+    <div class="wrap">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <span class="status-pill">✓ GARMIN AOEM CSE · 2026</span>
+          <h1>
+            謝茗鈞
+            <span class="en">MIKI HSIEH ・ みき</span>
+          </h1>
+          <div class="role" data-en="Customer Service Engineering × Automation × Systems Engineering">客戶服務工程 × 自動化工具開發 × 系統工程</div>
+          <p class="pitch" data-en="Electronic engineering graduate focused on turning front-line customer issues into scalable automation tools and cross-border technical solutions.">電子工程背景的工程師，專注於將第一線客戶問題轉化為可規模化的自動化工具與跨國技術解決方案。</p>
+
+          <div class="comp-grid">
+            <div class="comp-item">
+              <span class="comp-ic" aria-hidden="true">›_</span>
+              <span data-en="Automation tooling (Go / Python)">自動化工具整合（Go / Python）</span>
+            </div>
+            <div class="comp-item">
+              <span class="comp-ic" aria-hidden="true">⌖</span>
+              <span data-en="Market issue investigation &amp; RCA">市場問題調查與根因分析</span>
+            </div>
+            <div class="comp-item">
+              <span class="comp-ic" aria-hidden="true">◈</span>
+              <span data-en="Android &amp; Wear OS app delivery">Android App 開發</span>
+            </div>
+            <div class="comp-item">
+              <span class="comp-ic" aria-hidden="true">⊞</span>
+              <span data-en="IC circuit design &amp; PCB layout">IC 電路設計、PCB Layout</span>
+            </div>
+            <div class="comp-item full">
+              <span class="comp-ic alt" aria-hidden="true">文A</span>
+              <span data-en="JLPT N2 Japanese — cross-border technical collaboration">JLPT N2 日本語跨國技術合作能力</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="resume.html" class="btn btn-primary" data-en="View résumé →">查看履歷 →</a>
+            <a href="projects.html" class="btn btn-ghost" data-en="Browse projects">瀏覽專案作品</a>
+            <a href="https://github.com/miki200211" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-en="GitHub ↗">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="portrait-card">
+          <div class="portrait-box">
+            <img src="images/Selfie.jpg" alt="謝茗鈞 Miki Hsieh" width="380" height="380" fetchpriority="high" decoding="async" />
+          </div>
+          <div class="portrait-meta">
+            <span class="loc">NAGASAKI · KAOHSIUNG</span>
+            <span class="avail">OPEN TO WORK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-METRIC KPI STRIP -->
+      <div class="kpi-strip reveal" aria-label="關鍵量化成果">
+        <article class="kpi-card">
+          <div class="kpi-num">-93%</div>
+          <div class="kpi-title" data-en="Per-case Processing Time">單案處理耗時</div>
+          <div class="kpi-sub" data-en="Cut from 30 min to 2 min">由 30 分鐘大幅縮減至 2 分鐘</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-num" data-en="4 Tools">4 套</div>
+          <div class="kpi-title" data-en="Standard Team Tooling">全員標配工具</div>
+          <div class="kpi-sub" data-en="Daily standard across CSE team">內部全體同仁每日必備系統</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-num cobalt">100%</div>
+          <div class="kpi-title" data-en="Plaintext Password-Free">零明文密碼資安</div>
+          <div class="kpi-sub" data-en="Zero-server bridge &amp; privilege separation">零伺服器架構與讀寫權限分層治理</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-num cobalt">JLPT N2</div>
+          <div class="kpi-title" data-en="Japan On-Site Dispatch">赴日現場技術對接</div>
+          <div class="kpi-sub" data-en="On-site troubleshooting &amp; coordination">日本現場設備異常排錯與雙語協調</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section>
+    <div class="wrap">
+      <div class="sec-header-bar reveal">
+        <div>
+          <span class="mono-eye">EXPLORE</span>
+          <h2 data-en="Pick where to dive in">想先看哪一層？</h2>
+        </div>
+        <p data-en="An HR-ready résumé, in-depth project write-ups, and personal side projects.">履歷、專案成果、個人作品可點擊深入查看。</p>
+      </div>
+
+      <div class="entry-grid">
+        <a href="resume.html" class="card entry-card reveal">
+          <div class="ic">📄</div>
+          <h3 data-en="Résumé">履歷</h3>
+          <p data-en="A clean, HR-ready A4 résumé — switch language, theme, or export to PDF in one click.">提供符合 A4 規格的數位載體，可一鍵快速導出 PDF，完整呈現所有詳實資訊。</p>
+          <span class="go" data-en="Open résumé →">查看履歷 →</span>
+        </a>
+        <a href="projects.html" class="card entry-card reveal">
+          <div class="ic">🛠️</div>
+          <h3 data-en="Projects">專案成果</h3>
+          <p data-en="Four automation &amp; security tools built at Garmin CSE — click into each for the full technical story.">在 Garmin CSE 打造的四套自動化與基礎工具——每個都能點進去看完整技術細節。</p>
+          <span class="go" data-en="See projects →">看專案詳解 →</span>
+        </a>
+        <a href="personal.html" class="card entry-card reveal">
+          <div class="ic">✨</div>
+          <h3 data-en="Personal Works">個人作品</h3>
+          <p data-en="Quant trading engines, Android / Wear OS apps, and desktop networking utilities built off the clock.">自主開發的量化引擎、Android App 與桌面工具——包含美股／加密貨幣系統與網路工具等。</p>
+          <span class="go" data-en="Take a look →">看個人作品 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE PILLARS -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-header-bar reveal">
+        <div>
+          <span class="mono-eye">WHAT I DID</span>
+          <h2 data-en="Three sides of my work">工作三個面向</h2>
+        </div>
+        <p data-en="From front-line customer support to Japan on-site rework — with automation in between.">從第一線客訴處理、自動化開發到赴日現場對接。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="pillar-card reveal">
+          <div>
+            <div class="pillar-top">
+              <span class="pillar-num">PILLAR 01</span>
+              <span aria-hidden="true">🎧</span>
+            </div>
+            <h3 data-en="Customer Service">客戶服務</h3>
+            <p data-en="Handled front-line customer support via Official LINE, documented field investigation logs, and traced hardware anomalies with R&amp;D.">處理第一線客戶服務、現場調查紀錄與異常根因追蹤分析。</p>
+          </div>
+          <a href="resume.html" class="pillar-link" data-en="View résumé →">看履歷細節 →</a>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div>
+            <div class="pillar-top">
+              <span class="pillar-num">PILLAR 02</span>
+              <span aria-hidden="true">⚙️</span>
+            </div>
+            <h3 data-en="Automation">自動化流程</h3>
+            <p data-en="Turned manual workflows into one-click pipelines — building crawlers, data matchers, LLM parsers, and JIRA integrations in Python and Go.">將人工處理流程自動化——使用 Python 與 Go 開發爬蟲、資料比對、資料清洗與 JIRA API 串聯。</p>
+          </div>
+          <a href="projects.html" class="pillar-link" data-en="See projects →">看專案成果 →</a>
+        </article>
+
+        <article class="pillar-card reveal">
+          <div>
+            <div class="pillar-top">
+              <span class="pillar-num cobalt">PILLAR 03</span>
+              <span aria-hidden="true">🗾</span>
+            </div>
+            <h3 data-en="Japan Experience">日本經歷</h3>
+            <p data-en="Dispatched to Japan for on-site product rework and troubleshooting, coordinating across teams in Japanese (JLPT N2).">赴日本支援產品處理與現場排除問題，以 JLPT N2 日語進行跨部門、跨語言協調溝通。</p>
+          </div>
+          <a href="japan.html" class="pillar-link cobalt" data-en="View details →">看詳細經歷 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE BANNER -->
+  <section>
+    <div class="wrap">
+      <div class="quote-banner reveal">
+        <blockquote data-en="“It's not enough to understand the technology — you must translate it into language customers understand.”">「不只要懂技術，還要能把技術轉換成客戶聽得懂的語言。」</blockquote>
+        <span class="sig">— MIKI HSIEH</span>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> 謝茗鈞 Miki Hsieh · Clean Forest Studio
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -11,20 +11,20 @@
   <meta name="description" content="謝茗鈞 Miki Hsieh 履歷：Garmin AOEM CSE 客戶服務工程，自動化工具開發（Python / Go）。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">跳至主要內容</a>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -94,18 +94,18 @@
               <span class="skill-pill core">Selenium</span>
               <span class="skill-pill core">JIRA REST API</span>
               <span class="skill-pill">Tesseract OCR</span>
-              <span class="skill-pill">多執行緒 (Threading)</span>
-              <span class="skill-pill">子行程 (Subprocesses)</span>
+              <span class="skill-pill" data-en="Multithreading">多執行緒 (Threading)</span>
+              <span class="skill-pill" data-en="Subprocesses">子行程 (Subprocesses)</span>
             </div>
           </div>
 
           <div class="skill-row">
             <div class="lab"><span data-en="Security & Architecture">資安 & 網路架構</span> <span class="tag">Infra</span></div>
             <div class="skill-pills">
-              <span class="skill-pill core">AES-256-GCM</span>
-              <span class="skill-pill">Windows DPAPI</span>
-              <span class="skill-pill">HMAC 稽核</span>
-              <span class="skill-pill">PBKDF2</span>
+              <span class="skill-pill core" data-en="Credential Governance">憑證橋接治理</span>
+              <span class="skill-pill core" data-en="Privilege Separation">讀寫權限分層</span>
+              <span class="skill-pill" data-en="Enterprise ACL Design">企業權限整合</span>
+              <span class="skill-pill" data-en="CLI / GUI Bridge">CLI / GUI 橋接架構</span>
               <span class="skill-pill">SOCKS5 / HTTP Proxy</span>
             </div>
           </div>
@@ -128,7 +128,7 @@
               <span class="skill-pill">IC Design</span>
               <span class="skill-pill">IC Layout</span>
               <span class="skill-pill">PCB Layout</span>
-              <span class="skill-pill">離散電路設計</span>
+              <span class="skill-pill" data-en="Discrete Circuit Design">離散電路設計</span>
             </div>
           </div>
         </section>
@@ -164,16 +164,16 @@
           <h2 class="sec-title" data-en="Key Achievements">主要成就</h2>
           <ul class="ach-list" data-en="
             <li><b>1. Overseas On-site Support</b>: Dispatched to Japan to resolve device anomalies under tight shipment deadlines, serving as the bilingual (Chinese/Japanese) technical coordinator to identify root causes and keep the production timeline on track.</li>
-            <li><b>2. Auto Workflow Integration</b>: The end-to-end case workflow required specialists to cross-reference data, download logs, and file JIRA tickets manually. Built a one-click automation pipeline, cutting per-case handling time from <b>30 min to 2 min</b>.</li>
-            <li><b>3. After-sales Process System</b>: OOW quotes and customer LINE replies were composed manually, causing inconsistent formatting and human errors. Built an integrated after-sales workflow tool, cutting text conversion time from <b>3 min to 1 min</b>.</li>
-            <li><b>4. After-sales Case Tracker</b>: Manually cross-referencing hundreds of daily cases across JIRA and client repair logs was slow and error-prone. Built an async crawler with Union-Find grouping to automate case matching and follow-up routing.</li>
-            <li><b>5. Credential Bridge Security Tool</b>: Plaintext credentials scattered across automation scripts and machines posed serious security risks. Built a Go-based credential bridge with cloud AES-256-GCM, Windows DPAPI, and HMAC audit logging, achieving <b>0 plaintext passwords</b> across all scripts.</li>
+            <li><b>2. Auto Workflow Integration</b>: Built a dual-account subprocess pipeline with LLM integrity watchdog and dual-unit ticket linking, cutting per-case handling time from <b>30 min to 2 min</b>.</li>
+            <li><b>3. After-sales Process System</b>: Expanded from a 3-page formatter into a 7-tab OOW &amp; RMA workbench (multi-plan quote verifier, accessories, map API, 12-state Kanban &amp; workday SLA), cutting text conversion from <b>3 min to 1 min</b>.</li>
+            <li><b>4. After-sales Case Tracker</b>: Automated 1-year JIRA &amp; portal reconciliation across 4 tabs with provenance checks, 4–12 week loaner escalation, and conservative Union-Find group closure.</li>
+            <li><b>5. Credential Bridge Security Tool</b>: Built a zero-server Go bridge on enterprise ACLs separating GUI administration from CLI runtime access and read/write privileges, achieving <b>0 plaintext passwords</b> across all scripts.</li>
           ">
             <li><b>1. 海外出差與現場支援</b>：痛點為日本現場設備異常與跨國溝通障礙，赴日進行現場排錯，並擔任中日雙語技術協調人，成功在時限內排除故障並保障產品順利出貨。</li>
-            <li><b>2. 自動化工作流程</b>：痛點為流程繁瑣需人工手動交叉比對、下載及填寫建單，極其耗時，因此開發一鍵自動建單程式，平均單案處理時間由 <b>30 分鐘縮短至 2 分鐘</b>。</li>
-            <li><b>3. 售後流程系統</b>：痛點為保修外報價均由人工編輯，格式不一且易出錯，因此開發售後流程整合工具，文字轉換 <b>3分鐘 => 1分鐘</b>。</li>
-            <li><b>4. 售後案件追蹤系統</b>：痛點為每日需在不同系統間人工交叉比對上百筆資料，極易漏件，實現自動比對分類資料及快送推送功能。</li>
-            <li><b>5. 憑證橋接安全工具</b>：痛點為多套自動化工具帳密明文散落於各電腦中，資安風險極高，因此開發以網域驗證與 ACL 存取控制為基礎的加密憑證橋接，讓程式 <b>100% 不儲存明文密碼</b>。</li>
+            <li><b>2. 自動化工作流程</b>：開發雙帳號並行建案管線（含 LLM 欄位防幻覺校驗與雙件拆單互綁），平均單案處理時間由 <b>30 分鐘縮短至 2 分鐘</b>。</li>
+            <li><b>3. 售後流程系統</b>：由 3 頁擴展為 7 大分頁保外整合工作台（多方案驗算、配件／圖資查詢與 12 狀態／工作天 SLA 看板），文字轉換 <b>3分鐘 => 1分鐘</b>。</li>
+            <li><b>4. 售後案件追蹤系統</b>：整合近一年 JIRA 與客戶履歷四大分頁勾稽，具備更新來源辨識、4–12 週階梯跟催與 Union-Find 群組結案。</li>
+            <li><b>5. 憑證橋接安全工具</b>：善用既有企業權限打造零伺服器 Go 橋接中樞，分離 GUI 管理與 CLI 執行期調用，讓業務工具 <b>100% 不儲存明文密碼</b>。</li>
           </ul>
         </section>
 
@@ -186,10 +186,10 @@
             </div>
             <div class="org" data-en="Garmin · AOEM Customer Service Engineering (CSE)">Garmin 台灣航電 · AOEM 客戶服務工程部</div>
             <ul>
-              <li data-en="**Led the development** of 4 internal automation tools (Go/Python), **adopted as the team's daily standard workflow across all members**; per-case handling time cut from 30 to 2 minutes, **boosting** team efficiency by 93%."><b>主導開發：</b> 4 套內部自動化工具（Go / Python），已成為部門全員每日使用的標準作業工具；主要工具將單案處理時間由 30 分鐘縮短至 2 分鐘，提升流程效率達 93%。</li>
-              <li data-en="**Designed and refactored** the JIRA & client repair log matching system (After-sales Case Tracker), **integrating** OCR and Union-Find algorithms to cross-reference hundreds of daily entries and **eliminate** human tracking errors."><b>設計與重構：</b> 資料比對系統，結合OCR 驗證碼辨識與資料案件綁定，自動對照每日上百筆資料，消除人工手動比對的失誤與漏單率。</li>
-              <li data-en="**Coordinated** Official LINE customer support and JIRA ticketing, **analyzing and tracing** infotainment black-screen complaints to specific phone models & iOS versions, and collaborating with AOEM R&D to resolve root causes."><b>客戶服務：</b> 官方客訴與 JIRA 建案，追蹤並分析車載系統異常現象，定位故障與發生異常的關聯性，並與內部團隊部門合作修復根因。</li>
-              <li data-en="**Dispatched** to Japan for overseas product rework and on-site troubleshooting, **serving** as a bilingual (Chinese/Japanese) technical coordinator to facilitate cross-border communication and solve issues."><b>出差：</b> 支援日本產品現場問題排除，擔任中日雙語現場技術對接協調人，溝通與問題解決。</li>
+              <li data-en="<b>Led the development</b> of 4 internal automation tools (Go/Python), <b>adopted as the team's daily standard workflow across all members</b>; per-case handling time cut from 30 to 2 minutes, <b>boosting</b> team efficiency by 93%."><b>主導開發：</b> 4 套內部自動化工具（Go / Python），已成為部門全員每日使用的標準作業工具；主要工具將單案處理時間由 30 分鐘縮短至 2 分鐘，提升流程效率達 93%。</li>
+              <li data-en="<b>Designed and refactored</b> the JIRA &amp; client repair log matching system (After-sales Case Tracker), <b>integrating</b> OCR and Union-Find algorithms to cross-reference hundreds of daily entries and <b>eliminate</b> human tracking errors."><b>設計與重構：</b> 資料比對系統，結合OCR 驗證碼辨識與資料案件綁定，自動對照每日上百筆資料，消除人工手動比對的失誤與漏單率。</li>
+              <li data-en="<b>Coordinated</b> Official LINE customer support and JIRA ticketing, <b>analyzing and tracing</b> infotainment black-screen complaints to specific phone models &amp; iOS versions, and collaborating with AOEM R&amp;D to resolve root causes."><b>客戶服務：</b> 官方客訴與 JIRA 建案，追蹤並分析車載系統異常現象，定位故障與發生異常的關聯性，並與內部團隊部門合作修復根因。</li>
+              <li data-en="<b>Dispatched</b> to Japan for overseas product rework and on-site troubleshooting, <b>serving</b> as a bilingual (Chinese/Japanese) technical coordinator to facilitate cross-border communication and solve issues."><b>出差：</b> 支援日本產品現場問題排除，擔任中日雙語現場技術對接協調人，溝通與問題解決。</li>
             </ul>
           </div>
         </section>
@@ -200,23 +200,23 @@
           <div class="proj-item">
             <div class="proj-header">
               <a href="project-case-tracker.html" class="proj-title-link" data-en="【After-sales Case Tracker】">【售後案件追蹤系統】</a>
-              <span class="proj-tech" data-en="Tech Stack: Python, Tkinter, Selenium, Tesseract OCR, JIRA API">使用技術：Python, Tkinter, Selenium, Tesseract OCR, JIRA API</span>
+              <span class="proj-tech" data-en="Tech Stack: Python, Tkinter, 4×90d Parallel Crawl, Union-Find, JIRA API">使用技術：Python, Tkinter, 併發爬蟲, Union-Find, JIRA API</span>
             </div>
             <div class="proj-detail">
-              <p data-en="<b>Project Core:</b> Desktop tool that scrapes and cross-references JIRA cases and client repair logs, classifying and routing daily cases for one-click fill-in and upload."><b>作品核心：</b>自動爬取並交叉比對 JIRA 案件與客戶案件，將每日案件自動分流分類，提供一鍵回填與上傳的桌面工具。</p>
-              <p data-en="<b>Core Contribution:</b> Solved the pain point of specialists manually cross-checking hundreds of records daily. Introduced <b>Union-Find algorithm</b> to group related cases sharing car/plate numbers, and designed an async crawler with <b>QueueHandler</b> to keep UI responsive. Optimized <b>Tesseract OCR</b> in headless mode to bypass login captchas."><b>核心貢獻：</b>為解決人工手動交叉比對上百筆資料極耗時且易漏單的痛點，引入 <b>Union-Find（併查集）算法</b>進行同車牌或關聯單號的群組綁定，並設計非同步爬蟲與 <b>QueueHandler</b> 防止 GUI 卡死；優化無頭模式下的 <b>Tesseract OCR</b> 辨識率以自動通過登入驗證碼。</p>
-              <p data-en="<b>Outcome:</b> Drastically reduced case handling times and eliminated manual check errors, enabling one-click automated case tracking."><b>成果：</b>單案處理時間大幅縮短，徹底消除人工對照失誤，實現流程優化。</p>
+              <p data-en="<b>Project Core:</b> 4-tab after-sales tracking workbench reconciling a year of JIRA cases and client logs for 3-day logistics backfill, 4–12 week escalation, and group closure."><b>作品核心：</b>整合近一年 JIRA 與客戶履歷跨系統勾稽的四大分頁工作台，涵蓋 3 日返修物流、4–12 週階梯跟催與批次結案。</p>
+              <p data-en="<b>Core Contribution:</b> Implemented Case-ID-first matching with official supplier-update provenance checks, conservative Case-ID-only Union-Find grouping, malformed RMA table detection, and 3-second anti-misclick batch JIRA closure."><b>核心貢獻：</b>實作案號優先比對與官方更新來源辨識、純案號 Union-Find 保守分組（排除舊返修誤併）、RMA 異常表偵測，以及 3 秒防誤觸倒數群組結案回寫。</p>
+              <p data-en="<b>Outcome:</b> Prevents premature closures and feeds CLOSED tags back into Stage 01 filtering to close the lifecycle loop."><b>成果：</b>徹底消除漏填與誤結案，並將結案狀態回饋至前期建單過濾器，完成售後全生命週期閉環。</p>
             </div>
           </div>
 
           <div class="proj-item">
             <div class="proj-header">
               <a href="project-carmax.html" class="proj-title-link" data-en="【Auto Workflow Integration】">【自動化工作流程系統】</a>
-              <span class="proj-tech" data-en="Tech Stack: Python, Selenium, OpenPyXL, LLM API, JIRA API, Threading">使用技術：Python, Selenium, OpenPyXL, LLM API, JIRA API, Threading</span>
+              <span class="proj-tech" data-en="Tech Stack: Python, Dual Subprocess, Selenium, LLM Watchdog, JIRA API">使用技術：Python, 隔離子行程, Selenium, LLM Watchdog, JIRA API</span>
             </div>
             <div class="proj-detail">
-              <p data-en="<b>Project Core:</b> One-click automated case-creation pipeline (download → match → LLM text parsing → format → JIRA auto-upload)."><b>作品核心：</b>實現售後案件「下載 → 比對 → LLM 文本解析 → 資料處理 → JIRA 自動建單」的一鍵式全自動建案系統。</p>
-              <p data-en="<b>Core Contribution:</b> Eliminated the tedious workflow of logging into multiple systems, downloading logs, reading files, and typing JIRA tickets. Integrated Selenium with a <b>LLM API</b> to extract structured error logs, and designed a multi-threaded (Threading) architecture to support dual-account parallel creation."><b>核心貢獻：</b>解決手動登入多系統、下載記錄、閱讀長篇日誌並手動在 JIRA 建單之極度繁瑣流程。整合 Selenium 網頁爬蟲與 <b>LLM API</b>，自動提取結構化故障描述，並設計多執行緒（Threading）以支援雙帳號並行建案。</p>
+              <p data-en="<b>Project Core:</b> Stage 01 intake pipeline (parallel crawl → 4-layer diff → enrich &amp; LLM watchdog → dual-unit split &amp; cross-linked JIRA upload)."><b>作品核心：</b>售後生態系 Stage 01 源頭建單管線，自動化執行並行下載、四層差集、LLM 校驗與雙件互綁建案。</p>
+              <p data-en="<b>Core Contribution:</b> Built dual-account isolated worker subprocesses with merged GUI log streaming, an LLM anti-hallucination watchdog verifying Case ID / Plate / Mileage, and automatic sibling ticket cross-linking."><b>核心貢獻：</b>以雙帳號隔離子行程並行處理兩組客戶平台，內建 LLM 關鍵欄位防幻覺比對守衛與自動重試，並於建單後自動互寫雙機關聯標籤。</p>
               <p data-en="<b>Outcome:</b> Cut per-case processing time from <b>30 minutes to 2 minutes</b>, boosting efficiency by over 93%."><b>成果：</b>單案處理時間由 <b>30 分鐘縮短至 2 分鐘</b>，流程效率提升達 93%。</p>
               
               <!-- 視覺化數據對比條 -->
@@ -234,7 +234,7 @@
                   <div class="bar-row">
                     <span class="bar-label" data-en="After">導入後</span>
                     <div class="bar-track"><div class="bar-fill after" style="width:6.7%;"></div></div>
-                    <span class="bar-val" style="color:#22c55e;">2 min</span>
+                    <span class="bar-val good">2 min</span>
                   </div>
                 </div>
               </div>
@@ -244,12 +244,12 @@
           <div class="proj-item">
             <div class="proj-header">
               <a href="project-oow.html" class="proj-title-link" data-en="【After-sales Process Integration】">【售後流程系統】</a>
-              <span class="proj-tech" data-en="Tech Stack: Python, Tkinter, JIRA API">使用技術：Python, Tkinter, JIRA API</span>
+              <span class="proj-tech" data-en="Tech Stack: Python, Tkinter, 7-Tab Workbench, JIRA API, XML Entitlement API">使用技術：Python, Tkinter, 7 分頁工作台, JIRA API, XML 設備查詢 API</span>
             </div>
             <div class="proj-detail">
-              <p data-en="<b>Project Core:</b> A multi-page desktop tool integrating repair quoting, client LINE notifications (image + text), and online-updatable templates."><b>作品核心：</b>整合維修報價、客戶維修通知與訊息設定的多頁桌面工具，支援線上更新範本與自動版控。</p>
-              <p data-en="<b>Core Contribution:</b> Solved the problem of manual quoting and inconsistent notification formats. Developed a modular Python/Tkinter GUI separating backend logic and UI pages. Implemented a JIRA-based update checker and online template fetching to ensure team-wide consistency."><b>核心貢獻：</b>為解決人工編輯報價單與備機回覆時，格式不一且易出錯的痛點。以 Python/Tkinter 開發模組化多頁桌面工具，清晰分離後端邏輯與 UI 頁面；設計以 JIRA 欄位為基礎的自動更新檢查機制，並實現範本線上更新以維持團隊對外文字一致性。</p>
-              <p data-en="<b>Outcome:</b> Cut text conversion time from <b>3 minutes to 1 minute</b>, ensuring absolute wording consistency and minimizing human errors."><b>成果：</b>文字轉換時間由 <b>3 分鐘縮短至 1 分鐘</b>，確保內外部文字高度一致，杜絕人工繕寫錯誤。</p>
+              <p data-en="<b>Project Core:</b> 7-tab OOW &amp; RMA desktop hub integrating multi-plan quote verification, accessory pricing, map-card checks, rich-text notifications, and 12-state / workday SLA tracking."><b>作品核心：</b>整合多方案報價、配件／圖資卡查詢、雙格式通知與千筆保外進度／工作天 SLA 看板的 7 頁整合工作台。</p>
+              <p data-en="<b>Core Contribution:</b> Built a visual multi-plan block builder with automated pre-tax sum verification, 3-tier plate lookup with HTML-link + plaintext clipboard, and a 1,000-case OOW Kanban with interactive Canvas pie analytics under shared-read / personal-write auth."><b>核心貢獻：</b>實作附帶未稅加總驗算的積木報價視窗、HTML 超連結雙格式剪貼簿、30 分鐘靜默刷新的 12 狀態與工作天 SLA 看板，並實作「公用查詢／個人寫入」雙軌憑證調度。</p>
+              <p data-en="<b>Outcome:</b> Cut text conversion time from <b>3 minutes to 1 minute</b> while turning routine JIRA writebacks into live OOW operational visibility."><b>成果：</b>文字轉換時間由 <b>3 分鐘縮短至 1 分鐘</b>，並讓日常報價回寫直接驅動團隊保外監控看板。</p>
               
               <!-- 視覺化數據對比條 -->
               <div class="impact-bar-box">
@@ -266,7 +266,7 @@
                   <div class="bar-row">
                     <span class="bar-label" data-en="After">導入後</span>
                     <div class="bar-track"><div class="bar-fill after" style="width:33.3%;"></div></div>
-                    <span class="bar-val" style="color:#22c55e;">1 min</span>
+                    <span class="bar-val good">1 min</span>
                   </div>
                 </div>
               </div>
@@ -276,12 +276,12 @@
           <div class="proj-item">
             <div class="proj-header">
               <a href="project-credential-bridge.html" class="proj-title-link" data-en="【Credential Bridge Security Tool】">【憑證橋接安全工具】</a>
-              <span class="proj-tech" data-en="Tech Stack: Go, AES-256-GCM, Windows DPAPI, HMAC, CLI/GUI">使用技術：Go, AES-256-GCM, Windows DPAPI, HMAC, CLI/GUI</span>
+              <span class="proj-tech" data-en="Tech Stack: Go, CLI / GUI Bridge, Zero-Server Architecture, Enterprise ACL">使用技術：Go, CLI / GUI 雙模式橋接, 零伺服器架構, 企業權限整合</span>
             </div>
             <div class="proj-detail">
-              <p data-en="<b>Project Core:</b> Secure credential manager and API key bridge for multiple automation scripts accessing JIRA and client databases."><b>作品核心：</b>為團隊內部多套自動化工具提供安全存取 JIRA 與客戶系統憑證的金鑰管理橋接器。</p>
-              <p data-en="<b>Core Contribution:</b> Solved the high security risk of having plaintext passwords hardcoded inside multiple automation scripts and config files. Developed a secure CLI/GUI credential manager in Go, utilizing domain-validated, ACL-gated credential bridge with local <b>Windows DPAPI</b> encryption, and <b>HMAC</b> signature logging."><b>核心貢獻：</b>解決多套自動化工具將帳密明文寫在腳本或設定檔中，導致資安洩漏風險極高的痛點。以 Go 語言開發安全憑證中心，設計以網域驗證與 ACL 存取控制為基礎的加密憑證傳輸，結合本地 <b>Windows DPAPI</b> 保護與 <b>HMAC</b> 加密日誌稽核。</p>
-              <p data-en="<b>Outcome:</b> All automation tools now call the bridge for secure authentication, ensuring <b>0 plaintext credentials in scripts</b>."><b>成果：</b>所有自動化工具改採橋接器安全調用認證，達成<b>程式腳本內 100% 無明文密碼</b>。</p>
+              <p data-en="<b>Project Core:</b> Zero-server credential governance hub decoupling GUI administration from stateless CLI runtime access across the CSE tool suite."><b>作品核心：</b>建構於既有企業權限之上的零伺服器憑證橋接中樞，將集中管理介面與自動化執行期調用徹底解耦。</p>
+              <p data-en="<b>Core Contribution:</b> Piggybacked on corporate identity, cloud folder ACLs, and OS user isolation to centralize shared-account rotation while keeping personal JIRA identity local for clear writeback accountability."><b>核心貢獻：</b>不另建機密伺服器，而是結合既有企業網域與雲端權限實現「公用帳號集中輪換、個人身分本機隔離」，讓上層 Python 工具僅透過輕量介面按需取用。</p>
+              <p data-en="<b>Outcome:</b> All 3 frontline workflow tools now authenticate through one unified bridge, achieving <b>0 plaintext credentials in scripts</b>."><b>成果：</b>三套售後工具全面透過統一橋接介面存取憑證，達成<b>業務腳本內 100% 無明文密碼</b>。</p>
             </div>
           </div>
 
@@ -316,17 +316,17 @@
             <div class="milestone-card">
               <div class="m-title" data-en="Language Proficiency & International Work">語言證照與國外實務</div>
               <ul class="m-list">
-                <li data-en="**JLPT Japanese N2**: Bilingual working proficiency, enabling direct technical communication with Japanese engineers and clients."><b>日本語能力試驗 (JLPT) N2</b>：具備中日雙語工作溝通能力，能與日本原廠及客戶進行第一線技術支援與協調。</li>
-                <li data-en="**Japan Tour Leader License**: Nationally certified tour leader qualification, demonstrating cross-cultural agility, international adaptability, and crisis coordination capability."><b>日本語言領隊執照</b>：取得國家認證領隊資格，證明具備優異的國外適應力、跨文化交流與危機協調能力。</li>
+                <li data-en="<b>JLPT Japanese N2</b>: Bilingual working proficiency, enabling direct technical communication with Japanese engineers and clients."><b>日本語能力試驗 (JLPT) N2</b>：具備中日雙語工作溝通能力，能與日本原廠及客戶進行第一線技術支援與協調。</li>
+                <li data-en="<b>Japan Tour Leader License</b>: Nationally certified tour leader qualification, demonstrating cross-cultural agility, international adaptability, and crisis coordination capability."><b>日本語言領隊執照</b>：取得國家認證領隊資格，證明具備優異的國外適應力、跨文化交流與危機協調能力。</li>
               </ul>
               <div class="cert-thumbs-row">
-                <div class="cert-thumb" onclick="openCertModal('images/JLPT N2.png')">
+                <div class="cert-thumb" onclick="openCertModal('images/JLPT N2.png', 'JLPT N2 Certificate')">
                   <img src="images/JLPT N2.png" alt="JLPT N2 Certificate" />
                   <span class="zoom-overlay">🔍 JLPT N2</span>
                 </div>
-                <div class="cert-thumb" onclick="openCertModal('images/Tour Manager License.png')">
+                <div class="cert-thumb" onclick="openCertModal('images/Tour Manager License.png', 'Japan Tour Leader License')">
                   <img src="images/Tour Manager License.png" alt="Tour Guide Certificate" />
-                  <span class="zoom-overlay">🔍 領隊執照</span>
+                  <span class="zoom-overlay" data-en="🔍 Tour License">🔍 領隊執照</span>
                 </div>
               </div>
             </div>
@@ -334,7 +334,7 @@
             <div class="milestone-card">
               <div class="m-title" data-en="Professional Skills & Milestones">專業證照</div>
               <ul class="m-list">
-                <li data-en="**Computer/Electronic Technician Licenses**: Possesses fundamental qualifications in hardware repair and digital electronics circuitry."><b>電腦與電子相關技術證照</b>：具備電腦軟硬體裝修、數位電子等專業技術士能力，掌握硬體排錯與數位電路基礎。</li>
+                <li data-en="<b>Computer/Electronic Technician Licenses</b>: Possesses fundamental qualifications in hardware repair and digital electronics circuitry."><b>電腦與電子相關技術證照</b>：具備電腦軟硬體裝修、數位電子等專業技術士能力，掌握硬體排錯與數位電路基礎。</li>
               </ul>
               <div class="cert-thumbs-row">
                 <div class="cert-thumb" onclick="openCertModal('images/執照/乙級電腦硬體.png')">
@@ -363,9 +363,9 @@
                 <div class="edu-deg" data-en="B.S. in Electronic Engineering (2021 – 2025)">電子工程系 學士（2021 – 2025）</div>
                 <div class="edu-desc" data-en="Specialized in IC Circuit Design, PCB Layout, and Software Automation.">專攻 IC 電路設計、PCB Layout 以及軟體自動化整合。</div>
               </div>
-              <div class="cert-thumb" onclick="openCertModal('images/NKUSD.png')">
+              <div class="cert-thumb" onclick="openCertModal('images/NKUSD.png', 'NKUST Diploma')">
                 <img src="images/NKUSD.png" alt="NKUST Certificate" />
-                <span class="zoom-overlay">🔍 畢業證書</span>
+                <span class="zoom-overlay" data-en="🔍 Diploma">🔍 畢業證書</span>
               </div>
             </div>
 
@@ -375,9 +375,9 @@
                 <div class="edu-deg" data-en="Academic Exchange Program (Study Abroad)">學術交換留學</div>
                 <div class="edu-desc" data-en="Deepened cross-cultural communication skills and engaged in local engineering research.">深造國外交流與在地工程學術研究，厚植國際化思維。</div>
               </div>
-              <div class="cert-thumb" onclick="openCertModal('images/nagasaki.png')">
+              <div class="cert-thumb" onclick="openCertModal('images/nagasaki.png', 'Nagasaki University Exchange Certificate')">
                 <img src="images/nagasaki.png" alt="Nagasaki University Certificate" />
-                <span class="zoom-overlay">🔍 留學證明</span>
+                <span class="zoom-overlay" data-en="🔍 Exchange Cert">🔍 留學證明</span>
               </div>
             </div>
           </div>

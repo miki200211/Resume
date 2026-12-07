@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 專案作品總覽：5 張卡片，點「看詳細」進入各專案的詳細頁。 -->
+<!-- 專案作品總覽：Clean Forest Studio 2×2 卡片網格 + 技術堆疊篩選，點擊進入各專案詳細頁。 -->
 <html lang="zh-Hant" data-theme="dark" data-title-en="Miki Hsieh — Projects">
 <head>
   <meta charset="UTF-8" />
@@ -9,20 +9,20 @@
   <title>專案作品 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">跳至主要內容</a>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -40,39 +40,326 @@
   <main id="main-content">
   <section>
     <div class="wrap">
-      <span class="eyebrow reveal">Projects</span>
-      <h1 class="section-title reveal" data-en="Projects">專案作品</h1>
-      <p class="section-sub reveal" data-en="Four automation tools built for the Garmin CSE team — adopted as the team's daily standard workflow, used by all members every day to eliminate repetitive manual processes. Click any card for the full technical write-up.">四套為 Garmin CSE 團隊打造的自動化工具，已成為部門全員每日使用的標準作業工具，解決每天重複的人工流程。點任一張卡片看完整技術詳解。</p>
+      <div class="sec-header-bar" style="margin-bottom:24px;">
+        <div>
+          <span class="mono-eye">PROJECTS · GARMIN CSE SUITE</span>
+          <h1 class="section-title" style="margin-bottom:8px;" data-en="Projects">專案作品</h1>
+          <p class="section-sub" style="margin-bottom:0;" data-en="Four interconnected tools forming an end-to-end after-sales operating suite — click the interactive map below to see how they link together.">四套彼此連動的 Garmin CSE 自動化與基礎設施工具——點擊下方互動圖表，可檢視各系統定位與上下游連動。</p>
+
+          <div class="filter-bar" role="group" aria-label="專案技術篩選">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" data-en="All Projects (4)">全部專案 (4)</button>
+            <button type="button" class="filter-chip" data-filter="python" aria-pressed="false">Python (3)</button>
+            <button type="button" class="filter-chip" data-filter="go" aria-pressed="false">Go · Bridge (1)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動式四工具生態系定位與連動視圖 -->
+      <div class="cse-board" data-cse-default="wf" style="margin-bottom:32px;" aria-label="售後工具生態系互動架構圖">
+        <div class="cse-hint-bar">
+          <span class="cse-hint-text">
+            <span class="cse-pulse" aria-hidden="true"></span>
+            <span data-en="Click any system below (or use ← / → keys) to inspect its lifecycle role and cross-tool linkage.">點擊任一系統節點（支援 ← / → 鍵），即時檢視工具定位、資料流與跨系統連動</span>
+          </span>
+          <div class="cse-legends">
+            <span class="cse-legend"><i></i><span data-en="Workflow Lifecycle">業務生命週期</span></span>
+            <span class="cse-legend"><i class="cobalt"></i><span data-en="Shared Backbone">共用基礎建設</span></span>
+          </div>
+        </div>
+
+        <div class="cse-lane">
+          <div class="cse-lane-head">
+            <div class="cse-lane-title-wrap">
+              <span class="cse-lane-badge">LIFECYCLE FLOW</span>
+              <span class="cse-lane-title" data-en="Three-Stage After-Sales Case Lifecycle">售後案件三階段生命週期（進件 → 處理 → 結案）</span>
+            </div>
+            <span class="cse-lane-note" data-en="Data flows forward via standardized JIRA keys &amp; labels">透過標準化 JIRA 欄位與關聯標籤跨系統接力</span>
+          </div>
+
+          <div class="cse-flow-3">
+            <button type="button" class="cse-node" data-cse-id="wf" data-cse-links="oow,tc,bridge,cloud" aria-pressed="true">
+              <div class="cse-node-top">
+                <span class="cse-node-meta"><span class="cse-code">STAGE 01</span><span class="cse-ic" aria-hidden="true">⚡</span></span>
+                <span class="cse-state" data-cse-state>● ACTIVE</span>
+              </div>
+              <div class="cse-node-title" data-en="Auto Workflow (Intake)">自動化工作流程（進件建單）</div>
+              <div class="cse-node-sub" data-en="Dual-account sync · LLM watchdog · Dual-unit JIRA linking">雙帳號並行爬蟲 · LLM 校驗 · 雙件自動拆單互綁</div>
+            </button>
+
+            <div class="cse-arrow" aria-hidden="true">→</div>
+
+            <button type="button" class="cse-node" data-cse-id="oow" data-cse-links="wf,tc,bridge,cloud" aria-pressed="false">
+              <div class="cse-node-top">
+                <span class="cse-node-meta"><span class="cse-code">STAGE 02</span><span class="cse-ic" aria-hidden="true">💬</span></span>
+                <span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span>
+              </div>
+              <div class="cse-node-title" data-en="After-sales Process (OOW Hub)">售後流程系統（7 頁中樞）</div>
+              <div class="cse-node-sub" data-en="Multi-plan quote · Accessories · Map API · 12-state SLA">多方案積木 · 配件／圖資查詢 · 12 狀態／SLA 看板</div>
+            </button>
+
+            <div class="cse-arrow" aria-hidden="true">→</div>
+
+            <button type="button" class="cse-node" data-cse-id="tc" data-cse-links="wf,oow,bridge,cloud" aria-pressed="false">
+              <div class="cse-node-top">
+                <span class="cse-node-meta"><span class="cse-code">STAGE 03</span><span class="cse-ic" aria-hidden="true">📦</span></span>
+                <span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span>
+              </div>
+              <div class="cse-node-title" data-en="Case Tracker (Closure)">售後案件追蹤（追蹤結案）</div>
+              <div class="cse-node-sub" data-en="3-day logistics · 4–12w follow-up · Union-Find closure">3 日返修勾稽 · 4–12 週階梯跟催 · 群組批次結案</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="cse-connector" data-en="⇅ Runtime stateless credential bridge &amp; shared cloud part/template/cache synchronization">⇅ 執行期無狀態憑證調用 ＆ 企業雲端共用料號／範本／快取即時同步</div>
+
+        <div class="cse-lane backbone">
+          <div class="cse-lane-head">
+            <div class="cse-lane-title-wrap">
+              <span class="cse-lane-badge">SHARED BACKBONE</span>
+              <span class="cse-lane-title" data-en="Shared Governance &amp; Cloud Config Layer">跨系統共用治理與設定中樞</span>
+            </div>
+            <span class="cse-lane-note" data-en="Zero extra servers · Decoupled security &amp; team master data">零額外伺服器架構 · 權限與共用主檔集中維護</span>
+          </div>
+
+          <div class="cse-grid-2">
+            <button type="button" class="cse-node cobalt" data-cse-id="bridge" data-cse-links="wf,oow,tc" aria-pressed="false">
+              <div class="cse-node-top">
+                <span class="cse-node-meta"><span class="cse-code">HUB 01</span><span class="cse-ic" aria-hidden="true">🔐</span></span>
+                <span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span>
+              </div>
+              <div class="cse-node-title" data-en="Credential Bridge (Go)">憑證橋接安全工具（Go 橋接層）</div>
+              <div class="cse-node-sub" data-en="GUI admin × CLI runtime · Shared-read / personal-write split">GUI 集中維護 × CLI 執行期橋接 · 讀寫權限分層</div>
+            </button>
+
+            <button type="button" class="cse-node cobalt" data-cse-id="cloud" data-cse-links="wf,oow,tc,bridge" aria-pressed="false">
+              <div class="cse-node-top">
+                <span class="cse-node-meta"><span class="cse-code">HUB 02</span><span class="cse-ic" aria-hidden="true">☁️</span></span>
+                <span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span>
+              </div>
+              <div class="cse-node-title" data-en="Shared Cloud Config Hub">企業雲端共用設定與快取中樞</div>
+              <div class="cse-node-sub" data-en="Part/pricing master · RMA rules · Message templates · OOW cache">共用料號價格表 · RMA 規則 · 範本版控 · 千筆追蹤快取</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="cse-inspector" aria-live="polite">
+          <div class="cse-insp-head">
+            <div class="cse-insp-status">
+              <span data-en="Ecosystem Inspector">生態系定位與連動面板</span>
+              <span>·</span>
+              <span data-cse-step>1 / 5</span>
+            </div>
+            <div class="cse-insp-nav">
+              <button type="button" class="ctrl-btn" data-cse-prev data-en="← Prev">← 上一個</button>
+              <button type="button" class="ctrl-btn" data-cse-next data-en="Next →">下一個 →</button>
+            </div>
+          </div>
+
+          <div class="cse-pane" data-cse-pane="wf">
+            <div>
+              <span class="cse-det-badge" data-en="STAGE 01 · CASE INTAKE">STAGE 01 · 源頭進件與建單</span>
+              <h3 data-en="Auto Workflow Integration">自動化工作流程系統</h3>
+              <p class="cse-det-lead" data-en="Converts daily raw portal repair logs across dual client accounts into standardized, cross-linked JIRA tickets (30 min → 2 min per case).">負責每日將雙帳號客戶售後平台的新進維修單，清洗、補齊並標準化為 JIRA 案件，作為整條售後流水線的資料源頭（單案 30 分鐘 → 2 分鐘）。</p>
+              <ul class="cse-det-list">
+                <li data-en="<b>Dual-Account Isolation:</b> Spawns two isolated worker subprocesses with live merged log streaming."><b>雙帳號隔離並行：</b>以獨立子行程同步執行兩組客戶帳號全流程，日誌即時匯流。</li>
+                <li data-en="<b>LLM Watchdog:</b> Drives internal LLM service and verifies Case ID / Plate / Mileage integrity with auto-retry."><b>LLM 防幻覺校驗：</b>自動比對輸入與輸出關鍵欄位，異常即警示並支援自動重試。</li>
+                <li data-en="<b>Dual-Unit Linking:</b> Auto-splits dual-unit cases and cross-tags sibling JIRA Issue Keys."><b>雙件拆單互綁：</b>自動拆分雙機案件並於上傳後互寫關聯標籤。</li>
+              </ul>
+            </div>
+            <div class="cse-link-box">
+              <div>
+                <div class="cse-link-k" data-en="UPSTREAM / SHARED INPUTS">上游依賴與共用中樞</div>
+                <div class="cse-link-v" data-en="Fetches dual portal/LLM/JIRA auth via Credential Bridge; reads shared part/map version master &amp; OCR engine.">向憑證橋接工具取得雙帳號與 LLM 授權；讀取雲端共用料號與圖資版本主檔。</div>
+              </div>
+              <div>
+                <div class="cse-link-k" data-en="DOWNSTREAM HANDOFF">下游連動輸出</div>
+                <div class="cse-link-v" data-en="Writes standardized plates, case IDs &amp; labels to JIRA — directly consumed by After-sales Process &amp; Case Tracker.">建出的標準車牌、案件編號與標籤，直接驅動「售後流程」與「案件追蹤」兩套系統。</div>
+              </div>
+              <div class="cse-jump-row">
+                <a href="project-carmax.html" class="cse-tool-link primary" data-en="Open Deep-Dive →">查看完整架構 →</a>
+                <button type="button" class="cse-jump-chip" data-cse-jump="oow" data-en="Next: OOW Hub">→ 售後流程</button>
+                <button type="button" class="cse-jump-chip" data-cse-jump="tc" data-en="Next: Tracker">→ 案件追蹤</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cse-pane" data-cse-pane="oow" hidden>
+            <div>
+              <span class="cse-det-badge" data-en="STAGE 02 · OOW &amp; RMA WORKBENCH">STAGE 02 · 保外報價與 RMA 中樞</span>
+              <h3 data-en="After-sales Process System (7-Tab Hub)">售後流程整合系統</h3>
+              <p class="cse-det-lead" data-en="Consumes JIRA cases from Stage 01 to unify multi-plan repair quotes, accessory pricing, map-card checks, rich-text team notifications, and live OOW SLA tracking.">承接 Stage 01 建立的 JIRA 案件，整合維修／配件報價、圖資效期查詢、Teams／客戶雙向通知，並以 12 狀態看板與工作天 SLA 監控全區保外進度。</p>
+              <ul class="cse-det-list">
+                <li data-en="<b>7 Integrated Tabs:</b> Repair Quote (with multi-plan verifier), Notification, Accessories, Map Card, 12-State Kanban, Workday SLA, and Cloud Settings."><b>七大分頁工作台：</b>涵蓋多方案積木驗算、富文本通知、配件報價、圖資 API 查詢與雙看板。</li>
+                <li data-en="<b>Writeback-Driven Monitoring:</b> Standardized quotes &amp; approvals written to JIRA directly power the 1,000-case OOW Kanban &amp; pie charts."><b>寫入即監控：</b>回寫至 JIRA 的標準化報價與確認留言，直接驅動千筆追蹤看板與圓餅圖分析。</li>
+              </ul>
+            </div>
+            <div class="cse-link-box">
+              <div>
+                <div class="cse-link-k" data-en="CROSS-TOOL SYNERGY">跨系統共用與連動</div>
+                <div class="cse-link-v" data-en="Shares the exact same Cloud Part/Pricing Master as Auto Workflow; uses shared-read / personal-write auth via Credential Bridge.">與建案流程共用同一份雲端料號價格主檔；透過憑證橋接實現公用查單與個人具名寫入。</div>
+              </div>
+              <div>
+                <div class="cse-link-k" data-en="HANDOFF TO STAGE 03">銜接後期追蹤結案</div>
+                <div class="cse-link-v" data-en="OOW quotes, repair approvals &amp; tracking updates written to JIRA feed Case Tracker's closure and 12-week lost-unit billing.">寫入 JIRA 的保外報價與出貨紀錄，後續由「案件追蹤系統」完成跨系統勾稽與 12 週遺失轉報價。</div>
+              </div>
+              <div class="cse-jump-row">
+                <a href="project-oow.html" class="cse-tool-link primary" data-en="Open Deep-Dive →">查看完整架構 →</a>
+                <button type="button" class="cse-jump-chip" data-cse-jump="wf" data-en="← Auto Workflow">← 建案流程</button>
+                <button type="button" class="cse-jump-chip" data-cse-jump="tc" data-en="Next: Tracker">→ 案件追蹤</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cse-pane" data-cse-pane="tc" hidden>
+            <div>
+              <span class="cse-det-badge" data-en="STAGE 03 · RECONCILIATION &amp; CLOSURE">STAGE 03 · 雙向勾稽與結案歸檔</span>
+              <h3 data-en="After-sales Case Tracker">售後案件追蹤系統</h3>
+              <p class="cse-det-lead" data-en="Reconciles a full year of JIRA tickets against live client portal logs across 4 tabs — automating 3-day logistics backfill, 4–12 week follow-ups, and group closure.">針對近一年保內與保外全量案件，交叉勾稽 JIRA 與客戶系統履歷，完成 3 日返修宅配回填、4–12 週逾期跟催與 Union-Find 群組結案。</p>
+              <ul class="cse-det-list">
+                <li data-en="<b>Case-ID-First &amp; Provenance Check:</b> Verifies official supplier update prefixes and flags courier mismatches before backfill."><b>案件編號優先與來源辨識：</b>區分專員更新與據點原始填寫，並主動告警單號異常。</li>
+                <li data-en="<b>Conservative Union-Find Grouping:</b> Groups multi-unit cases strictly by Case ID so partial repairs never close prematurely."><b>保守群組閘門：</b>僅依客戶案件編號聚合多機工單，避免誤併舊歷史案件，確保全數完工才結案。</li>
+              </ul>
+            </div>
+            <div class="cse-link-box">
+              <div>
+                <div class="cse-link-k" data-en="CLOSED-LOOP FEEDBACK TO STAGE 01">閉環回饋至建案源頭</div>
+                <div class="cse-link-v" data-en="One-click CLOSED tagging on JIRA automatically prevents Stage 01 (Auto Workflow) from re-creating or re-processing completed cases.">一鍵將 JIRA 標記結案後，Stage 01 的四層過濾器會自動排除該案，形成完整生命週期閉環。</div>
+              </div>
+              <div>
+                <div class="cse-link-k" data-en="LINK WITH STAGE 02">與售後流程系統連動</div>
+                <div class="cse-link-v" data-en="12-week overdue loaner units escalate into lost-part billing notices handled with the OOW quoting workflow.">備機逾期滿 12 週未歸還時，自動切換為遺失計費通知並銜接保外報價作業。</div>
+              </div>
+              <div class="cse-jump-row">
+                <a href="project-case-tracker.html" class="cse-tool-link primary" data-en="Open Deep-Dive →">查看完整架構 →</a>
+                <button type="button" class="cse-jump-chip" data-cse-jump="oow" data-en="← OOW Hub">← 售後流程</button>
+                <button type="button" class="cse-jump-chip" data-cse-jump="wf" data-en="Loop: Intake">↺ 回到進件</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cse-pane" data-cse-pane="bridge" hidden>
+            <div>
+              <span class="cse-det-badge cobalt" data-en="HUB 01 · CREDENTIAL GOVERNANCE">HUB 01 · 憑證治理與權限分層</span>
+              <h3 data-en="Credential Bridge (Architecture &amp; Philosophy)">憑證橋接安全工具（架構與設計理念）</h3>
+              <p class="cse-det-lead" data-en="A zero-server Go bridge built on existing corporate identity and cloud permissions — separating GUI administration from stateless CLI runtime access.">基於既有企業網域與雲端權限建置的零伺服器憑證橋接中樞：將「集中管理介面」與「自動化執行期調用」徹底解耦，讓業務工具不存任何明文設定。</p>
+              <ul class="cse-det-list">
+                <li data-en="<b>Zero-Server Pragmatism:</b> Piggybacks on existing enterprise ACLs and OS user isolation with zero dedicated server cost."><b>零額外伺服器取捨：</b>善用企業既有權限控管與作業系統隔離，免除自建機密伺服器的維運負擔。</li>
+                <li data-en="<b>Separation of Privileges:</b> Centralizes shared portal accounts for rotation while keeping personal JIRA identity local for accountability."><b>公私權限分離：</b>共用平台帳密由授權者一處輪換即時生效；個人帳號保留本機以確保操作可歸責。</li>
+              </ul>
+            </div>
+            <div class="cse-link-box">
+              <div>
+                <div class="cse-link-k" data-en="SUPPORTED TOOLS">統一支援之下游工具</div>
+                <div class="cse-link-v" data-en="Provides standardized startup verification, one-click login recovery, and unified audit logs for Auto Workflow, OOW Process &amp; Case Tracker.">為建案流程、售後流程與案件追蹤提供一致的啟動驗證、逾時引導登入與統一存取軌跡。</div>
+              </div>
+              <div class="cse-jump-row">
+                <a href="project-credential-bridge.html" class="cse-tool-link primary" data-en="Architecture Philosophy →">看架構與設計理念 →</a>
+                <button type="button" class="cse-jump-chip" data-cse-jump="cloud" data-en="View: Cloud Hub">⇄ 雲端設定中樞</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cse-pane" data-cse-pane="cloud" hidden>
+            <div>
+              <span class="cse-det-badge cobalt" data-en="HUB 02 · SHARED TEAM MASTER DATA">HUB 02 · 雲端共用主檔與同步快取</span>
+              <h3 data-en="Shared Cloud Config &amp; Cache Hub">企業雲端共用設定與快取中樞</h3>
+              <p class="cse-det-lead" data-en="Turns existing enterprise cloud sync folders into a live configuration backbone — keeping part rules, templates, directories, and caches consistent across the team.">將企業既有雲端同步空間轉化為全團隊即時設定中樞，免去人工傳檔與重編譯，確保三套 Python 工具的業務規則永遠同步。</p>
+              <ul class="cse-det-list">
+                <li data-en="<b>Cross-Tool Master Tables:</b> One shared Part &amp; Pricing master updates both Stage 01 ticket conversion and Stage 02 accessory quoting."><b>跨工具共用主檔：</b>單一料號價格表同時驅動建案轉換與配件報價，版本異動開機即顯示。</li>
+                <li data-en="<b>Dynamic Templates &amp; Cache:</b> JIRA-versioned message templates, specialist phonebook sync, OCR engine, and 1,000-case OOW cache."><b>動態範本與快取：</b>整合雙向版控範本、專員通訊錄、共用 OCR 模組與千筆保外追蹤快取。</li>
+              </ul>
+            </div>
+            <div class="cse-link-box">
+              <div>
+                <div class="cse-link-k" data-en="CONNECTED CONSUMERS">同步連動之系統</div>
+                <div class="cse-link-v" data-en="Auto Workflow (part/map rules, directory, OCR), After-sales Process (accessories, templates, OOW cache), Case Tracker (RMA rules, OCR).">同時支援建案流程、售後流程與案件追蹤三套前端工作台，實現規則與資料零落差協作。</div>
+              </div>
+              <div class="cse-jump-row">
+                <button type="button" class="cse-jump-chip" data-cse-jump="wf" data-en="Stage 01: Intake">Stage 01</button>
+                <button type="button" class="cse-jump-chip" data-cse-jump="oow" data-en="Stage 02: OOW">Stage 02</button>
+                <button type="button" class="cse-jump-chip" data-cse-jump="tc" data-en="Stage 03: Closure">Stage 03</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="grid-2">
 
-        <a href="project-case-tracker.html" class="card pcard reveal">
-          <div class="top"><img class="proj-icon" src="images/icon-case-tracker.png" alt="Case Tracker" /><span class="badge" data-en="Automation">自動化</span><span class="lang">Python</span></div>
+        <a href="project-case-tracker.html" class="card pcard reveal" data-stack="python">
+          <div class="top">
+            <img class="proj-icon" src="images/icon-case-tracker.png" alt="Case Tracker" />
+            <span class="badge" data-en="STAGE 03 · PYTHON">後期結案 · PYTHON</span>
+            <span class="lang" data-en="4-TAB WORKBENCH">四大分頁</span>
+          </div>
           <h3 data-en="After-sales Case Tracker">售後案件追蹤系統</h3>
-          <p data-en="Auto-matches JIRA cases against the client repair log; three tabs for one-click fill-in & upload.">JIRA 案件與客戶維修履歷自動比對，三分頁一鍵回填與上傳。</p>
-          <span class="go" data-en="Full details →">看詳細 →</span>
+          <p data-en="Reconciles a year of JIRA cases with client logs across 4 tabs — 3-day logistics backfill, 4–12 week follow-up escalation, and Union-Find group closure.">近一年 JIRA 與客戶履歷跨系統勾稽，整合 3 日返修、結案與 4–12 週階梯跟催四大分頁，支援 Union-Find 保守分組與一鍵結案。</p>
+          <div class="chips">
+            <span class="chip" data-en="CASE-ID MATCH">案件優先比對</span>
+            <span class="chip">UNION-FIND</span>
+            <span class="chip" data-en="4–12W ESCALATION">階梯跟催</span>
+          </div>
+          <div class="pcard-foot">
+            <span class="stack-note">Stage 03 · Tracking &amp; Closure</span>
+            <span class="go" data-en="Interactive architecture →">看互動架構 →</span>
+          </div>
         </a>
 
-        <a href="project-carmax.html" class="card pcard reveal">
-          <div class="top"><img class="proj-icon" src="images/icon-carmax.png" alt="Workflow" /><span class="badge" data-en="Automation">自動化</span><span class="lang">Python</span></div>
-          <h3 data-en="Auto Workflow">自動化工作流程</h3>
-          <p data-en="A full pipeline — download, match, LLM, format, JIRA upload — in one click; dual-account parallel.">下載→比對→LLM→格式→上傳 JIRA 一鍵跑完；雙帳號並行。</p>
-          <span class="go" data-en="Full details →">看詳細 →</span>
+        <a href="project-carmax.html" class="card pcard reveal" data-stack="python">
+          <div class="top">
+            <img class="proj-icon" src="images/icon-carmax.png" alt="Auto Workflow" />
+            <span class="badge" data-en="STAGE 01 · PYTHON">源頭建單 · PYTHON</span>
+            <span class="lang" data-en="-93% TIME">-93% 耗時</span>
+          </div>
+          <h3 data-en="Auto Workflow Integration">自動化工作流程</h3>
+          <p data-en="Dual-account subprocess pipeline with 4-layer diffing, LLM anti-hallucination watchdog, and automatic dual-unit JIRA ticket cross-linking (30 min → 2 min).">雙帳號子行程並行管線：四層差集比對、LLM 防幻覺自動校驗與雙件拆單互綁建案，單案耗時由 30 分鐘降至 2 分鐘。</p>
+          <div class="chips">
+            <span class="chip">DUAL SUBPROCESS</span>
+            <span class="chip">LLM WATCHDOG</span>
+            <span class="chip" data-en="AUTO-LINK">雙件互綁</span>
+          </div>
+          <div class="pcard-foot">
+            <span class="stack-note">Stage 01 · Case Intake</span>
+            <span class="go" data-en="Interactive architecture →">看互動架構 →</span>
+          </div>
         </a>
 
-        <a href="project-oow.html" class="card pcard reveal">
-          <div class="top"><img class="proj-icon" src="images/icon-oow.png" alt="OOW Process" /><span class="badge" data-en="Workflow">流程工具</span><span class="lang">Python</span></div>
+        <a href="project-oow.html" class="card pcard reveal" data-stack="python">
+          <div class="top">
+            <img class="proj-icon" src="images/icon-oow.png" alt="OOW Process" />
+            <span class="badge" data-en="STAGE 02 · PYTHON">保外中樞 · PYTHON</span>
+            <span class="lang" data-en="7-TAB WORKBENCH">七頁工作台</span>
+          </div>
           <h3 data-en="After-sales Process Integration">售後流程系統</h3>
-          <p data-en="Repair quotes, LINE image/text notifications, message templates; out-of-warranty handling.">維修報價、LINE 圖文通知、訊息範本；保固外案件處理。</p>
-          <span class="go" data-en="Full details →">看詳細 →</span>
+          <p data-en="7-tab RMA &amp; OOW workbench unifying multi-plan quote verification, accessory pricing, map-card API checks, rich-text notifications, and 12-state SLA kanban.">七頁整合工作台：涵蓋多方案積木驗算、配件報價、圖資卡 API 查詢、雙格式富文本通知，以及保外 12 狀態與工作天 SLA 看板。</p>
+          <div class="chips">
+            <span class="chip" data-en="MULTI-PLAN QUOTE">多方案驗算</span>
+            <span class="chip">MAP &amp; ACCESSORY</span>
+            <span class="chip" data-en="12-STATE SLA">保外看板</span>
+          </div>
+          <div class="pcard-foot">
+            <span class="stack-note">Stage 02 · OOW &amp; RMA Hub</span>
+            <span class="go" data-en="Interactive architecture →">看互動架構 →</span>
+          </div>
         </a>
 
-
-        <a href="project-credential-bridge.html" class="card pcard reveal">
-          <div class="top"><img class="proj-icon" src="images/icon-credential-bridge.png" alt="Credential Bridge" /><span class="badge" data-en="Security">資訊安全</span><span class="lang">Go</span></div>
+        <a href="project-credential-bridge.html" class="card pcard cobalt reveal" data-stack="go">
+          <div class="top">
+            <img class="proj-icon" src="images/icon-credential-bridge.png" alt="Credential Bridge" />
+            <span class="badge" style="background:var(--tertiary-bg); color:var(--tertiary);" data-en="BACKBONE · GO">底層橋接 · GO</span>
+            <span class="lang" style="color:var(--tertiary);" data-en="0 PLAINTEXT">100% 零明文</span>
+          </div>
           <h3 data-en="Credential Bridge Security Tool">憑證橋接安全工具</h3>
-          <p data-en="A credential bridge using domain validation and ACL-gated access, AES-256-GCM, DPAPI and HMAC-signed audit logs.">憑證橋接器：網域驗證 + ACL 存取控制、AES-256-GCM、DPAPI、HMAC 稽核。</p>
-          <span class="go" data-en="Full details →">看詳細 →</span>
+          <p data-en="Zero-server credential bridge built on existing enterprise permissions — decoupling GUI maintenance from stateless CLI runtime access across all tools.">善用既有企業權限打造的零伺服器憑證橋接中樞：分離 GUI 集中維護與 CLI 執行期調用，統一支撐全套工具實現零明文治理。</p>
+          <div class="chips">
+            <span class="chip">GUI / CLI BRIDGE</span>
+            <span class="chip">ZERO-SERVER</span>
+            <span class="chip">PRIVILEGE SPLIT</span>
+          </div>
+          <div class="pcard-foot">
+            <span class="stack-note">Shared Governance Backbone</span>
+            <span class="go" style="color:var(--tertiary);" data-en="Design philosophy →">看架構與理念 →</span>
+          </div>
         </a>
 
       </div>
@@ -81,9 +368,32 @@
   </main>
 
   <footer>
-    © <span id="year"></span> 謝茗鈞 Miki Hsieh
+    © <span id="year"></span> 謝茗鈞 Miki Hsieh · Clean Forest Studio
   </footer>
 
   <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.pcard[data-stack]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach(function (c) {
+            var stack = c.getAttribute('data-stack');
+            var show = (target === 'all' || stack === target);
+            c.style.display = show ? '' : 'none';
+            if (show) {
+              c.classList.add('in');
+              c.classList.remove('revealing');
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

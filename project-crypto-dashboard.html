@@ -11,11 +11,11 @@
   <title>crypto-dashboard — 加密貨幣 24/7 全自動量化交易與高併發監控引擎 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <style>
     /* Interactive Decoupled System Architecture Explorer */
     .arch-board {
@@ -38,13 +38,11 @@
       border-radius: 50%;
       background: var(--accent);
       flex: none;
-      box-shadow: 0 0 0 0 var(--badge-bg);
-      animation: archPulse 2.2s infinite;
+      animation: archPulse 2.2s ease-in-out infinite;
     }
     @keyframes archPulse {
-      0% { box-shadow: 0 0 0 0 rgba(72, 168, 120, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(72, 168, 120, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(72, 168, 120, 0); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
     @media (prefers-reduced-motion: reduce) {
       .arch-pulse { animation: none; }
@@ -158,8 +156,8 @@
       text-align: left;
       cursor: pointer;
       background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
       padding: 15px 16px;
       min-height: 112px;
       display: flex;
@@ -168,21 +166,22 @@
       font-family: inherit;
       color: inherit;
       position: relative;
-      transition: transform .16s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+      transition: transform .12s ease-out, border-color .12s ease-out, box-shadow .12s ease-out, background .12s ease-out;
     }
     button.arch-node:hover {
-      transform: translateY(-2px);
+      transform: translate(-2px, -2px);
       border-color: var(--accent);
+      box-shadow: 3px 3px 0 0 var(--accent);
     }
     button.arch-node.is-linked {
       border-style: dashed;
-      border-color: rgba(72, 168, 120, 0.58);
+      border-color: var(--accent-2);
     }
     button.arch-node.is-active {
       border-style: solid;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--badge-bg), var(--shadow);
-      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 0 var(--accent);
+      transform: translate(-2px, -2px);
     }
     .arch-node-top {
       display: flex;
@@ -394,9 +393,9 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -416,7 +415,7 @@
     <div class="wrap">
       <a href="personal.html" class="back-link" data-en="← Back to Personal Works">← 回個人作品</a>
       <div class="top">
-        <div class="proj-icon" style="display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(150deg,var(--accent),var(--accent-d));">⚡</div>
+        <div class="proj-icon" style="display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--tag-bg);color:var(--accent);">⚡</div>
         <h1 data-en="24/7 Cryptocurrency Algorithmic Trading &amp; High-Concurrency Monitoring Engine">加密貨幣 24/7 全自動量化交易與高併發監控引擎</h1>
       </div>
       <p class="one-liner" data-en="A single-binary automated trading and native desktop monitoring system built with Go (Golang) and Wails v2 — engineered to solve 24/7 unattended operation, high-concurrency real-time stream consistency, and automated fault recovery from external API rate limits and network drops. Combines a zero-API-weight local Binance WebSocket cache (sync.RWMutex), an Apache Parquet columnar historical data layer, and a multi-layered account risk state machine for resilient execution in volatile markets.">以 Go (Golang) 與 Wails v2 打造的單一執行檔自動化交易與原生桌面監控系統，核心解決 7×24 小時不間斷維運、高併發即時串流資料一致性，以及外部 API 限流與異常斷線的自動容錯恢復。系統結合 Binance WebSocket 本地端零權重行情快取（sync.RWMutex）、Apache Parquet 欄式歷史資料層與多層次帳戶風控狀態機，在全天候高波動市場中實現無人值守穩定執行。</p>
@@ -435,7 +434,7 @@
   <section>
     <div class="wrap">
 
-      <div class="ach" style="margin-bottom:40px;">
+      <div class="ach ach-4" style="margin-bottom:40px;">
         <div class="item"><div class="n">~75%</div><div class="t" data-en="Disk space saved via Parquet vs. JSON">Parquet 欄式儲存節省磁碟空間</div></div>
         <div class="item"><div class="n">~8×</div><div class="t" data-en="Faster multi-pair OHLCV feature reads">多幣種歷史特徵讀取加速</div></div>
         <div class="item"><div class="n">&lt; 50 MB</div><div class="t" data-en="Steady-state Go core resident memory">Go 核心守護進程常駐記憶體</div></div>
@@ -514,7 +513,7 @@
               <span class="arch-lane-note" data-en="Completely isolated from live order paths">與實盤執行路徑完全隔離</span>
             </div>
             <div class="arch-row-2">
-              <button type="button" class="arch-node" data-arch-id="pq" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="pq" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">01</span>
@@ -528,7 +527,7 @@
 
               <div class="arch-arrow" aria-hidden="true">→</div>
 
-              <button type="button" class="arch-node" data-arch-id="bt" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="bt" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">02</span>
@@ -555,7 +554,7 @@
             </div>
 
             <div class="arch-row-3">
-              <button type="button" class="arch-node" data-arch-id="ws" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="ws" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">03</span>
@@ -569,7 +568,7 @@
 
               <div class="arch-arrow" aria-hidden="true">→</div>
 
-              <button type="button" class="arch-node is-active" data-arch-id="cache" aria-selected="true">
+              <button type="button" class="arch-node is-active" data-arch-id="cache" aria-pressed="true">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">04</span>
@@ -583,7 +582,7 @@
 
               <div class="arch-arrow" aria-hidden="true">→</div>
 
-              <button type="button" class="arch-node" data-arch-id="funnel" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="funnel" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">05</span>
@@ -599,7 +598,7 @@
             <div class="arch-turn" data-en="↳ Qualified causal signals advance into Multi-Layer Risk Engine &amp; 24/7 Execution FSM">↳ 通過總體與因果門控之候選訊號送入風控與執行狀態機</div>
 
             <div class="arch-row-3">
-              <button type="button" class="arch-node" data-arch-id="risk" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="risk" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">06</span>
@@ -613,7 +612,7 @@
 
               <div class="arch-arrow" aria-hidden="true">→</div>
 
-              <button type="button" class="arch-node" data-arch-id="exec" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="exec" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">07</span>
@@ -627,7 +626,7 @@
 
               <div class="arch-arrow" aria-hidden="true">→</div>
 
-              <button type="button" class="arch-node" data-arch-id="ui" aria-selected="false">
+              <button type="button" class="arch-node" data-arch-id="ui" aria-pressed="false">
                 <span class="arch-node-top">
                   <span class="arch-node-meta">
                     <span class="arch-num">08</span>
@@ -1007,7 +1006,7 @@
           var isLnk = !isAct && !!linkedMap[id];
           btn.classList.toggle('is-active', isAct);
           btn.classList.toggle('is-linked', isLnk);
-          btn.setAttribute('aria-selected', String(isAct));
+          btn.setAttribute('aria-pressed', String(isAct));
           var pill = btn.querySelector('[data-arch-badge]');
           if (pill) {
             if (isAct) {

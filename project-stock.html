@@ -10,11 +10,11 @@
   <title>Alpaca — 美股事件驅動量化交易與無偏誤回測系統 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <style>
     /* ===== Interactive System Architecture Explorer (project-stock.html) ===== */
     .arch-wide {
@@ -65,8 +65,15 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(72, 168, 120, 0.22);
       flex: none;
+      animation: archPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes archPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arch-pulse { animation: none; }
     }
     .arch-legends {
       display: flex;
@@ -173,22 +180,23 @@
       width: 100%;
       min-height: 124px;
       padding: 15px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      border: 2px solid var(--line);
       background: var(--bg-2);
       color: var(--text);
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: transform .16s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+      transition: transform .12s ease-out, border-color .12s ease-out, box-shadow .12s ease-out, background .12s ease-out;
     }
     .arch-node:hover {
-      transform: translateY(-3px);
+      transform: translate(-2px, -2px);
       border-color: var(--accent);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      box-shadow: 3px 3px 0 0 var(--accent);
     }
     .arch-node[data-lane="offline"]:hover {
       border-color: var(--off-accent);
+      box-shadow: 3px 3px 0 0 var(--off-accent);
     }
     .arch-node.linked {
       border-style: dashed;
@@ -201,12 +209,12 @@
       background: var(--card);
       border-style: solid;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(72, 168, 120, 0.22), 0 12px 28px rgba(0, 0, 0, 0.28);
-      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 0 var(--accent);
+      transform: translate(-2px, -2px);
     }
     .arch-node[data-lane="offline"].active {
       border-color: var(--off-accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), 0 12px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 3px 3px 0 0 var(--off-accent);
     }
     .arch-node-top {
       display: flex;
@@ -479,9 +487,9 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -501,7 +509,7 @@
     <div class="wrap">
       <a href="personal.html" class="back-link" data-en="← Back to Personal Works">← 回個人作品</a>
       <div class="top">
-        <div class="proj-icon" style="display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(150deg,var(--accent),var(--accent-d));">📊</div>
+        <div class="proj-icon" style="display:flex;align-items:center;justify-content:center;font-size:30px;background:var(--tag-bg);color:var(--accent);">📊</div>
         <h1 data-en="Alpaca — US Equities Algorithmic Trading &amp; PIT Backtesting Engine">Alpaca — 美股事件驅動量化交易與無偏誤回測系統</h1>
       </div>
       <p class="one-liner" data-en="A self-contained US equities automated trading and bias-free backtesting system built with Go (Golang) and Wails v2 — engineered to solve causal isolation across large-scale historical time series (preventing data leakage), cross-timezone NYSE/DST scheduling state machines, and remote broker-hosted hard risk custody under local outages. Integrates a Point-In-Time (PIT) dynamic constituent store, dual-engine regime routing, and Alpaca API server-side conditional stops for end-to-end closed-loop execution.">以 Go (Golang) 與 Wails v2 打造的免外部環境依賴美股自動化交易與無偏誤回測系統，核心解決大規模歷史時序資料的因果隔離（杜絕資料洩漏）、跨時區交易排程狀態機，以及網路中斷時的遠端委託單硬性風控。系統結合 Point-In-Time (PIT) 歷史動態成分股資料庫、雙引擎市場狀態路由與 Alpaca API 伺服器端條件停損，實現從盤前掃描、部位計算到自動下單的端到端（End-to-End）閉環執行。</p>
@@ -520,7 +528,7 @@
   <section>
     <div class="wrap">
 
-      <div class="ach" style="margin-bottom:40px;">
+      <div class="ach ach-4" style="margin-bottom:40px;">
         <div class="item"><div class="n">&lt; 15 ms</div><div class="t" data-en="500+ constituent scan &amp; parity sort">單次 500+ 檔特徵掃描與排序</div></div>
         <div class="item"><div class="n">3.0 s</div><div class="t" data-en="10-year causal PIT event-driven backtest">十年期完整 PIT 事件驅動回測</div></div>
         <div class="item"><div class="n">~17 MB</div><div class="t" data-en="Zero-dep Go + Wails v2 native binary">免外部依賴單一原生執行檔</div></div>
@@ -711,7 +719,7 @@
             </div>
 
             <!-- Telemetry Sink to Native UI -->
-            <div class="arch-sink-row">
+            <div class="arch-sink-row" role="tablist" aria-label="Desktop Telemetry Module">
               <div class="arch-sink-label" data-en="LIVE-03 / LIVE-04 ──▶ Real-Time State &amp; SSE">LIVE-03 / LIVE-04 ──▶ 即時快照與 SSE 事件串流</div>
               <button type="button" class="arch-node sink" role="tab" id="tab-ui" aria-controls="pane-ui" aria-selected="false" data-node="ui" data-lane="live" data-neighbors="exec,broker">
                 <div class="arch-node-main">

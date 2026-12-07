@@ -9,20 +9,20 @@
   <title>售後流程系統 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">跳至主要內容</a>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -43,11 +43,12 @@
       <a href="projects.html" class="back-link" data-en="← Back to projects">← 回專案作品</a>
       <div class="top">
         <img class="proj-icon" src="images/icon-oow.png" alt="OOW Process" />
-        <h1 data-en="After-sales Process Integration">售後流程系統</h1>
+        <h1 data-en="After-sales Process Integration (RMA &amp; OOW Hub)">售後流程系統（7 頁 RMA／保外整合工作台）</h1>
       </div>
-      <p class="one-liner" data-en="A multi-page desktop tool that integrates repair quoting, client LINE notifications (image + text), and message settings — with online-updatable templates and JIRA-based version control.">整合維修報價、客戶維修通知與訊息設定的多頁桌面工具，支援線上更新範本與以 JIRA 為基礎的版本管理。</p>
+      <p class="one-liner" data-en="Stage 02 of the CSE suite — a 7-tab desktop workbench unifying multi-plan repair quotes, accessory pricing, map-card API checks, rich-text team notifications, and live 12-state / workday SLA tracking.">售後自動化生態系第二站（Stage 02）：從 3 頁範本工具擴展為 7 大分頁整合工作台，串聯多方案積木報價、配件／圖資卡 API 查詢、雙格式通知與千筆保外進度／工作天 SLA 看板。</p>
       <div class="badges">
-        <span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">JIRA API</span><span class="chip" data-en="Modular pages">模組化頁面</span>
+        <span class="chip">Python</span><span class="chip">Tkinter</span><span class="chip">7-Tab Workbench</span>
+        <span class="chip">JIRA REST API</span><span class="chip">XML Entitlement API</span><span class="chip">Canvas Pie Chart</span>
       </div>
     </div>
   </section>
@@ -55,36 +56,239 @@
   <section>
     <div class="wrap">
 
+      <div class="ach ach-4" style="margin-bottom:24px;">
+        <div class="item"><div class="n">7 Pages</div><div class="t" data-en="Integrated OOW &amp; RMA workbench">RMA 與保外整合工作台</div></div>
+        <div class="item"><div class="n">3m → 1m</div><div class="t" data-en="Multi-plan quote &amp; rich copy">多方案積木驗算與雙格式通知</div></div>
+        <div class="item"><div class="n">12 States</div><div class="t" data-en="1,000-case live OOW kanban">千筆保外快取與追蹤看板</div></div>
+        <div class="item"><div class="n">Workday SLA</div><div class="t" data-en="Weekend-excluded SLA metrics">扣除週末三段工作天監控</div></div>
+      </div>
+
+      <!-- 生態系定位條 -->
+      <nav class="eco-pos-bar" aria-label="售後工具生態系定位">
+        <a href="project-carmax.html" class="eco-pos-item">
+          <span class="eco-pos-tag" data-en="STAGE 01 · UPSTREAM">STAGE 01 · 上游建單</span>
+          <span class="eco-pos-name" data-en="Auto Workflow (Intake)">自動化工作流程（源頭建單）</span>
+        </a>
+        <a href="project-oow.html" class="eco-pos-item is-current">
+          <span class="eco-pos-tag" data-en="● STAGE 02 · CURRENT">● STAGE 02 · 目前頁面</span>
+          <span class="eco-pos-name" data-en="After-sales Process (OOW)">售後流程系統（7 頁中樞）</span>
+        </a>
+        <a href="project-case-tracker.html" class="eco-pos-item">
+          <span class="eco-pos-tag" data-en="STAGE 03 · DOWNSTREAM">STAGE 03 · 下游結案</span>
+          <span class="eco-pos-name" data-en="Case Tracker (Closure)">售後案件追蹤（追蹤結案）</span>
+        </a>
+        <a href="project-credential-bridge.html" class="eco-pos-item cobalt">
+          <span class="eco-pos-tag" data-en="BACKBONE · AUTH HUB">BACKBONE · 底層支撐</span>
+          <span class="eco-pos-name" data-en="Credential Bridge (Go)">憑證橋接安全工具</span>
+        </a>
+      </nav>
+
+      <!-- 互動式系統架構圖 -->
       <div class="detail-sec">
-        <h2 data-en="Background & Problem">背景與問題</h2>
-        <p data-en="Out-of-warranty (OOW) repair quotes and the daily loaner-unit reply notifications were handled by hand. Wording was inconsistent between internal and customer-facing channels, and manual edits were error-prone.">保固外維修報價，都靠人工處理。對內與對外的文字不一致，手動編輯也容易出錯。</p>
+        <h2 data-en="Interactive 7-Tab Workbench Architecture &amp; Linkage">互動式七頁架構與跨模組連動</h2>
+        <div class="cse-board" data-cse-default="quote">
+          <div class="cse-hint-bar">
+            <span class="cse-hint-text">
+              <span class="cse-pulse" aria-hidden="true"></span>
+              <span data-en="Click any tab or backbone module (or use ← / → keys) to inspect its workflow and cross-tool linkage.">點擊任一分頁或底層模組（支援 ← / → 鍵），檢視功能定位與資料連動</span>
+            </span>
+            <div class="cse-legends">
+              <span class="cse-legend"><i></i><span data-en="7-Tab Workbench">七大分頁模組</span></span>
+              <span class="cse-legend"><i class="cobalt"></i><span data-en="Cloud &amp; Auth Hub">雲端治理與側欄</span></span>
+            </div>
+          </div>
+
+          <div class="cse-lane">
+            <div class="cse-lane-head">
+              <div class="cse-lane-title-wrap">
+                <span class="cse-lane-badge">FRONTLINE WORKBENCH</span>
+                <span class="cse-lane-title" data-en="Tabs 1–4: Quoting, Entitlement Lookup &amp; Rich Notification">分頁 1–4：報價產出、配件／圖資查詢與雙向通知</span>
+              </div>
+              <span class="cse-lane-note" data-en="Writebacks to JIRA immediately feed Tabs 5–6">標準化回寫 JIRA 留言即刻驅動追蹤與 SLA 看板</span>
+            </div>
+
+            <div class="cse-grid-4">
+              <button type="button" class="cse-node" data-cse-id="quote" data-cse-links="notify,kanban,gov" aria-pressed="true">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 01</span><span class="cse-ic" aria-hidden="true">💰</span></span><span class="cse-state" data-cse-state>● ACTIVE</span></div>
+                <div class="cse-node-title" data-en="Repair Quote &amp; Blocks">維修報價與多方案積木</div>
+                <div class="cse-node-sub" data-en="5% tax calc · Sum verifier · Block builder">單／多方案解析 · 金額加總驗算 · 積木自由拼貼</div>
+              </button>
+              <button type="button" class="cse-node" data-cse-id="notify" data-cse-links="quote,kanban,gov" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 02</span><span class="cse-ic" aria-hidden="true">📣</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Notification &amp; Rich Copy">維修通知與雙格式剪貼</div>
+                <div class="cse-node-sub" data-en="3-tier plate lookup · HTML link + text clipboard">三段式車牌反查 · SN/ESN 快複製 · Teams 超連結</div>
+              </button>
+              <button type="button" class="cse-node" data-cse-id="acc" data-cse-links="gov,kanban" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 03</span><span class="cse-ic" aria-hidden="true">🔌</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Accessory Quote &amp; Cal">配件報價與出貨排程</div>
+                <div class="cse-node-sub" data-en="3-way lookup · Cloud price master · Calendar picker">三欄互查 · 雲端料號價格表 · 日曆指定寄回日</div>
+              </button>
+              <button type="button" class="cse-node" data-cse-id="map" data-cse-links="gov" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 04</span><span class="cse-ic" aria-hidden="true">🗺️</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Map Card &amp; Device API">圖資卡與設備效期查詢</div>
+                <div class="cse-node-sub" data-en="JIRA/Plate/ESN 3-way · XML API status · Batch post">三向查詢 · 設備屬性 API 解析 · 批次寫入關聯單</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="cse-connector" data-en="⇅ 30-min background sync · Shared-read / personal-write auth · Cloud template versioning">⇅ 30 分鐘背景靜默同步 · 讀寫分離憑證調度 · 雲端範本與 7 系統快捷側邊欄</div>
+
+          <div class="cse-lane backbone">
+            <div class="cse-lane-head">
+              <div class="cse-lane-title-wrap">
+                <span class="cse-lane-badge">VISIBILITY &amp; GOVERNANCE</span>
+                <span class="cse-lane-title" data-en="Tabs 5–7: OOW Kanban, Workday SLA &amp; Cloud Governance">分頁 5–7：追蹤看板、工作天時效與雲端設定治理</span>
+              </div>
+            </div>
+
+            <div class="cse-grid-3">
+              <button type="button" class="cse-node cobalt" data-cse-id="kanban" data-cse-links="quote,notify,sla,gov" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 05</span><span class="cse-ic" aria-hidden="true">📊</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="12-State OOW Kanban">追蹤案件（12 分類看板）</div>
+                <div class="cse-node-sub" data-en="1,000-case cache · Auto refresh · Interactive pie chart">千筆保外快取 · 定時雙分頁刷新 · 互動圓餅圖</div>
+              </button>
+              <button type="button" class="cse-node cobalt" data-cse-id="sla" data-cse-links="kanban,gov" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 06</span><span class="cse-ic" aria-hidden="true">⏱️</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Workday SLA Monitor">保外時效（工作天監控）</div>
+                <div class="cse-node-sub" data-en="Weekend-excluded aging · 4 SLA stages · Pie analytics">扣除週末計算收件／廠內／總天數 · 四階段分流</div>
+              </button>
+              <button type="button" class="cse-node cobalt" data-cse-id="gov" data-cse-links="quote,notify,acc,map,kanban,sla" aria-pressed="false">
+                <div class="cse-node-top"><span class="cse-node-meta"><span class="cse-code">TAB 07</span><span class="cse-ic" aria-hidden="true">⚙️</span></span><span class="cse-state" data-cse-state data-en="INSPECT">點擊檢視</span></div>
+                <div class="cse-node-title" data-en="Settings, Auth &amp; Sidebar">訊息設定與讀寫分層調度</div>
+                <div class="cse-node-sub" data-en="Shared-read / personal-write · JIRA version sync · 7 links">公用查詢／個人寫入分流 · 範本版控 · 右側系統入口</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="cse-inspector" aria-live="polite">
+            <div class="cse-insp-head">
+              <div class="cse-insp-status"><span data-en="Module Inspector">分頁模組解說</span><span>·</span><span data-cse-step>1 / 7</span></div>
+              <div class="cse-insp-nav">
+                <button type="button" class="ctrl-btn" data-cse-prev data-en="← Prev">← 上一模組</button>
+                <button type="button" class="ctrl-btn" data-cse-next data-en="Next →">下一模組 →</button>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="quote">
+              <div>
+                <span class="cse-det-badge">TAB 01 · REPAIR QUOTING</span>
+                <h3 data-en="Repair Quote &amp; Multi-Plan Block Builder">維修報價與多方案積木視窗</h3>
+                <p class="cse-det-lead" data-en="Parses RMA findings into tax-included quotes, generates one-click client table cells, and launches a visual block builder when multiple repair options exist.">自動解析內部 RMA 金額換算 5% 含稅價與客戶明細表欄位；偵測到多方案報價時自動彈出積木拼貼編輯視窗。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Auto Sum-Verification Badge:</b> Sums each option's pre-tax price against the source total, showing green pass or red mismatch alerts."><b>防呆金額驗算徽章：</b>自動加總各方案未稅價並與原文總計比對，即時顯示綠色一致或紅色警示。</li>
+                  <li data-en="<b>Keyword Blocks:</b> Clickable chips insert plate, part, tax-included price, and common phrases at cursor."><b>關鍵字積木拼貼：</b>將車牌、零件與含稅金額化為可點擊積木，支援「擇一／全列」範本切換。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="UPSTREAM / DOWNSTREAM">上下游連動</div><div class="cse-link-v" data-en="Batch-queries plates from Stage 01 JIRA tickets and writes standardized quotes back to JIRA — feeding Tab 02 &amp; Tab 05.">查詢 Stage 01 建立的關聯 JIRA 車牌，並將標準化報價回寫至 JIRA，供通知頁與看板讀取。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="notify" data-en="Next: TAB 02 Notify →">→ 維修通知</button><button type="button" class="cse-jump-chip" data-cse-jump="kanban" data-en="TAB 05: Kanban">→ 追蹤看板</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="notify" hidden>
+              <div>
+                <span class="cse-det-badge">TAB 02 · CUSTOMER NOTIFICATION</span>
+                <h3 data-en="3-Tier Plate Lookup &amp; Dual-Format Clipboard">三段式車牌反查與雙格式富文本通知</h3>
+                <p class="cse-det-lead" data-en="Turns customer LINE repair decisions into rich-formatted internal Teams updates and JIRA comments with built-in safety guards.">貼上客戶同意／不維修回覆後，三段式容錯反查關聯 JIRA 單與機台序號，並產出可點擊超連結之 Teams 通知。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>3-Tier Plate Lookup:</b> Exact field → full-text → hyphen-stripped fuzzy search (handles ABC-1234 vs ABC1234)."><b>三段容錯車牌搜尋：</b>自動克服連字號與格式差異，並帶出機台 SN / ESN 一鍵單欄複製。</li>
+                  <li data-en="<b>3 Safety Dialogs + Dual Clipboard:</b> Prompts on multi-plan choice, ambiguous reply, or missing keyword; copies HTML link + plaintext together."><b>三大防呆彈窗與雙格式剪貼：</b>同時寫入 HTML 超連結與純文字，亦可一鍵轉 JIRA 語法上傳。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="LINK WITH STAGE 03">與追蹤系統連動</div><div class="cse-link-v" data-en="Standardized approval/rejection comments written here trigger Tab 05 Kanban updates and Stage 03 closure checks.">回寫 JIRA 的維修確認與出貨備註，直接同步至追蹤看板與後期結案檢查。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="acc" data-en="Next: TAB 03 Accessories →">→ 配件報價</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="acc" hidden>
+              <div>
+                <span class="cse-det-badge">TAB 03 · ACCESSORY QUOTING</span>
+                <h3 data-en="3-Way Accessory Quoting &amp; Shipping Calendar">配件報價與出貨日曆排程</h3>
+                <p class="cse-det-lead" data-en="Split-pane workflow for standalone accessory orders (cables, GPS antennas, covers, mics) synced with the shared cloud pricing master.">左右雙欄涵蓋配件報價與購買確認通知：支援任一編號三向補齊、雲端查價與互動式日曆排程。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>3-Way Auto-Fill:</b> Enter JIRA #, Plate, or Case # to auto-populate machine part numbers and tax-included accessory quotes."><b>三欄雙向補齊：</b>輸入任一編號即自動查回機種料號，比對雲端共用價格表產出報價。</li>
+                  <li data-en="<b>Calendar Confirmation:</b> Infers accessory type from JIRA history and schedules return shipping dates via calendar popup."><b>互動日曆排程：</b>自動辨識歷史購買配件並以日曆選單指定寄回日，一鍵產出 Teams 通知。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="SHARED MASTER REUSE">跨工具共用主檔</div><div class="cse-link-v" data-en="Reads the exact same Cloud Part &amp; Pricing Master maintained for Stage 01 (Auto Workflow).">與 Stage 01「自動化工作流程」共用同一份雲端料號價格表，單點更新全體同步。</div></div>
+                <div class="cse-jump-row"><a href="project-carmax.html" class="cse-tool-link" data-en="See Stage 01 →">查看 Stage 01 →</a><button type="button" class="cse-jump-chip" data-cse-jump="map" data-en="Next: TAB 04 Map →">→ 圖資卡查詢</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="map" hidden>
+              <div>
+                <span class="cse-det-badge">TAB 04 · MAP ENTITLEMENT</span>
+                <h3 data-en="Map Card &amp; Device Entitlement API">圖資卡與設備效期查詢</h3>
+                <p class="cse-det-lead" data-en="Queries internal device/entitlement XML APIs via JIRA #, Plate, or ESN to determine warranty &amp; map-update eligibility in seconds.">輸入 JIRA、車牌或 ESN 任一項，直接呼叫內部設備屬性 XML API 判讀圖資卡開通與保固狀態。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Smart Key Detection:</b> Detects whichever field was edited last and resolves linked sibling tickets automatically."><b>智慧主鍵偵測：</b>自動辨識最新輸入欄位，支援無 JIRA 單時直接以 ESN 查詢伺服器。</li>
+                  <li data-en="<b>5-Line Standard Summary:</b> Classifies unactivated, in-warranty, or expired map cards for one-click JIRA batch posting."><b>五列式標準概要：</b>自動判定保內／過期／未購買狀態，一鍵複製並批次寫入關聯工單。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="DIAGNOSTIC SUPPORT">工程支援定位</div><div class="cse-link-v" data-en="Eliminates manual cross-checking across legacy map portals during OOW &amp; RMA triage.">在判定保外免費刷新或圖資問題時提供即時權限依據，免去切換多個網頁查詢。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="kanban" data-en="Next: TAB 05 Kanban →">→ 追蹤案件看板</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="kanban" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 05 · OOW KANBAN</span>
+                <h3 data-en="12-State OOW Tracking Kanban &amp; Pie Analytics">追蹤案件 12 分類看板與互動圓餅圖</h3>
+                <p class="cse-det-lead" data-en="Multi-threaded JIRA sync caching up to 1,000 OOW cases in the cloud — classifying every case into 12 live operational states.">併發拉取區域千筆保外案件並解析全部留言，自動歸納為 12 種狀態（未報價／未回覆／未寄出／已處理等）。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>30-Min Silent Refresh:</b> Scheduled background updates every :00 and :30 keep Kanban &amp; SLA tabs fresh without UI lag."><b>每半小時背景靜默刷新：</b>啟動與整點／半點自動同步快取並聯動更新雙看板，不阻塞操作。</li>
+                  <li data-en="<b>Interactive Canvas Pie Chart:</b> Hover tooltips, dynamic legend percentages, and category checkboxes for instant filtering."><b>手刻互動圓餅圖：</b>支援滑鼠懸停提示、動態百分比計算與下方分類勾選篩選。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="DATA SOURCE">驅動來源</div><div class="cse-link-v" data-en="Directly parses the standardized quotes &amp; status comments written by Tabs 01–04, syncing cache via Cloud Hub.">直接解析分頁 1–4 回寫至 JIRA 的標準留言與標籤，並透過雲端快取全隊共享。</div></div>
+                <div class="cse-jump-row"><button type="button" class="cse-jump-chip" data-cse-jump="sla" data-en="Next: TAB 06 SLA →">→ 保外時效監控</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="sla" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 06 · WORKDAY SLA</span>
+                <h3 data-en="Weekend-Excluded Workday SLA Monitor">保外案件工作天 SLA 時效監控</h3>
+                <p class="cse-det-lead" data-en="Shares the live OOW cache with Tab 05 to measure pure business-day turnaround across inbound, in-house processing, and total aging.">共用追蹤快取資料，自動排除週末計算「到件天數、廠內處理天數、總滯留天數」三項指標。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>4-Stage SLA Triage:</b> Separates Not Yet Received, In Progress, Completed Out-of-Flow, and Completed cases."><b>四階段時效分流：</b>精準標示尚在途、廠內處理中與異常跳過流程之案件，搭配圓餅圖檢視瓶頸。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="HANDOFF TO STAGE 03">銜接後期跟催與結案</div><div class="cse-link-v" data-en="Surfaces aging OOW cases before they hit Stage 03's 4–12 week overdue escalation thresholds.">協助團隊在保外件進入 Stage 03 逾期跟催前提前介入排除瓶頸。</div></div>
+                <div class="cse-jump-row"><a href="project-case-tracker.html" class="cse-tool-link" data-en="Stage 03: Tracker →">前往 Stage 03 →</a><button type="button" class="cse-jump-chip" data-cse-jump="gov" data-en="Next: TAB 07 →">→ 治理與側欄</button></div>
+              </div>
+            </div>
+
+            <div class="cse-pane" data-cse-pane="gov" hidden>
+              <div>
+                <span class="cse-det-badge cobalt">TAB 07 · GOVERNANCE &amp; SIDEBAR</span>
+                <h3 data-en="Read/Write Auth Split, Cloud Versioning &amp; Quick Sidebar">讀寫權限分離、雲端版控與快捷側邊欄</h3>
+                <p class="cse-det-lead" data-en="Centralizes 9 system URLs, team templates, and dual-credential routing — plus a persistent 7-button portal sidebar.">集中管理內外部系統網址、回覆範本與雙向 JIRA 雲端版控，並以右側常駐雙群組入口串聯日常作業網站。</p>
+                <ul class="cse-det-list">
+                  <li data-en="<b>Shared-Read / Personal-Write Auth:</b> Runs background reads with shared service auth, but automatically switches to personal credentials for JIRA writebacks."><b>讀寫分離調度：</b>查詢使用共用帳號兼顧效率；一旦執行寫入留言或更新版號即切換為個人具名帳號。</li>
+                  <li data-en="<b>Cloud Template Versioning:</b> Auto-checks version tags on startup and bumps revision numbers on upload."><b>雙向版控同步：</b>開機自動比對雲端設定版本，確保全團隊回覆與分類關鍵字一致。</li>
+                </ul>
+              </div>
+              <div class="cse-link-box">
+                <div><div class="cse-link-k" data-en="AUTH BACKBONE">憑證治理底座</div><div class="cse-link-v" data-en="Powered by the Credential Bridge — zero plaintext credentials stored in app config.">所有帳號憑證皆透過憑證橋接安全工具於執行期調用，本地零明文留存。</div></div>
+                <div class="cse-jump-row"><a href="project-credential-bridge.html" class="cse-tool-link primary" data-en="Credential Bridge →">看憑證橋接理念 →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="detail-sec">
-        <h2 data-en="Solution">解決方案</h2>
-        <p data-en="A single desktop app with three pages — Repair Quote, Client Repair Notification, and Message Settings — so the whole RMA reply flow lives in one place.">一支桌面程式，含三個分頁——維修報價、客戶維修通知、訊息設定——把整個回覆流程收在同一個地方。</p>
+        <h2 data-en="Key Engineering Highlights">核心工程亮點</h2>
         <ul class="feat-list">
-          <li><b data-en="Repair Quote page">維修報價</b><span data-en="Generates repair quotes, including out-of-warranty (OOW) cases.">產生維修報價，包含保固外案件。</span></li>
-          <li><b data-en="Client Notification page">客戶維修通知</b><span data-en="One-click image + text generation for daily loaner-unit replies, with unified wording.">一鍵產生回覆的文本，文字統一。</span></li>
-          <li><b data-en="Message Settings page">訊息設定</b><span data-en="Edit and online-update the message templates shared by the team.">編輯並線上更新團隊共用的訊息範本。</span></li>
-        </ul>
-      </div>
-
-      <div class="detail-sec">
-        <h2 data-en="Technical Highlights">技術亮點</h2>
-        <ul class="feat-list">
-          <li><b data-en="Modular page architecture">模組化頁面架構</b><span data-en="Backend logic, UI pages and the main window are cleanly separated (backend / pages / main), making each page easy to extend.">後端邏輯、UI 頁面與主視窗清楚分離（backend / pages / main），每個頁面都好擴充。</span></li>
-          <li><b data-en="JIRA-based version control">以 JIRA 欄位做版本管理</b><span data-en="The version number is stored in a JIRA field; on launch the app checks for updates automatically.">版號存放在 JIRA 欄位；程式啟動時自動檢查是否有新版本。</span></li>
-          <li><b data-en="Online template updates">範本線上更新</b><span data-en="Message templates can be updated online so the whole team always uses the latest, consistent wording.">訊息範本可線上更新，全團隊永遠用到最新、一致的文字。</span></li>
-          <li><b data-en="No plaintext passwords stored">不存明文密碼</b><span data-en="JIRA credentials are obtained through the credential bridge security tool; the app stores no plaintext passwords.">JIRA 帳密透過憑證橋接安全工具取得，程式內不存明文密碼。</span></li>
-        </ul>
-      </div>
-
-      <div class="detail-sec">
-        <h2 data-en="Outcome">成果</h2>
-        <ul class="feat-list">
-          <li><b>3 min → 1 min</b><span data-en="Text conversion step alone.">光是文本轉換這一步。</span></li>
-          <li><b data-en="Consistent wording">文字一致性</b><span data-en="Wording became consistent across internal and customer channels, reducing human errors.">對內外文字一致，減少人為編輯出錯。</span></li>
+          <li><b data-en="Multi-plan verification &amp; rich-text clipboard">多方案金額驗算與雙格式富文本剪貼</b><span data-en="Prevents human quoting mistakes with automated pre-tax sum checks and copies clickable HTML links + plaintext simultaneously for internal Teams and JIRA.">積木編輯器內建未稅加總防呆徽章，通知複製則同步寫入 HTML 超連結與純文字，大幅減少人工錯算與貼錯單號風險。</span></li>
+          <li><b data-en="Read/write privilege separation">查詢與寫入之雙憑證權限分離</b><span data-en="Uses shared service credentials for 1,000-case background Kanban syncs while enforcing personal credentials for every JIRA comment or template update.">背景千筆看板同步採共用唯讀憑證降低設定門檻，對外報價與寫入操作則強制切回專員個人帳號以落實責任歸屬。</span></li>
+          <li><b data-en="Writeback-driven OOW visibility loop">寫入即監控的保外資料閉環</b><span data-en="Standardized JIRA comments written by the quoting/notification tabs directly power the 12-state Kanban and weekend-excluded workday SLA analytics.">前台產出並回寫的標準化留言直接成為後台看板的資料來源，讓單純的文書工具演進為完整的保外管理儀表板。</span></li>
         </ul>
       </div>
 

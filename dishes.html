@@ -8,38 +8,19 @@
   <title>Miki 特製料理 — 謝茗鈞 Miki Hsieh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
-  <meta name="theme-color" content="#111612" />
+  <meta name="theme-color" content="#111414" />
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231b4332'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%237ee8b0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23004535'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%2390D4BC' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <style>
-    /* Category Filter Styles */
-    .filter-container {
-      display: flex;
-      gap: 12px;
-      margin-top: 10px;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-    }
-    .filter-btn {
-      transition: all 0.2s ease;
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: var(--card);
-      border-color: var(--accent);
-    }
-    
     .dish-grid {
+      margin-top: 28px;
       margin-bottom: 54px;
     }
-    
     .dish-card {
       cursor: pointer;
     }
-    
-    /* Filtering display helper */
     .dish-card.hidden {
       display: none;
     }
@@ -51,9 +32,9 @@
   <!-- 導覽列 -->
   <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Miki <span>Hsieh</span></a>
+      <a href="index.html" class="brand">Miki Hsieh <span>みき</span></a>
       <nav class="nav-links" id="navLinks" aria-label="主導覽列">
-        <a href="index.html" data-en="Home">首頁</a>
+        <a href="home.html" data-en="Home">首頁</a>
         <a href="resume.html" data-en="Resume">履歷</a>
         <a href="projects.html" data-en="Projects">專案作品</a>
         <a href="personal.html" data-en="Personal">個人作品</a>
@@ -72,9 +53,16 @@
   <main id="main-content">
   <section>
     <div class="wrap">
-      <span class="eyebrow reveal">Culinary</span>
-      <h1 class="section-title reveal" data-en="Miki's Special Dishes">Miki 特製料理</h1>
-      <p class="section-sub reveal" data-en="A collection of delicious dishes crafted by Miki. Click on any card to view the dish in detail.">精選 Miki 的私房手作料理。點擊可放大檢視每道佳餚與製作巧思。</p>
+      <span class="eyebrow">Culinary</span>
+      <h1 class="section-title" data-en="Miki's Special Dishes">Miki 特製料理</h1>
+      <p class="section-sub" data-en="A collection of delicious dishes crafted by Miki. Click on any card to view the dish in detail.">精選 Miki 的私房手作料理。點擊可放大檢視每道佳餚與製作巧思。</p>
+
+      <div class="filter-bar" role="group" aria-label="料理分類篩選">
+        <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" data-en="All Dishes (9)">全部料理 (9)</button>
+        <button type="button" class="filter-chip" data-filter="main" aria-pressed="false" data-en="Mains &amp; Pasta (4)">主食燉飯／麵 (4)</button>
+        <button type="button" class="filter-chip" data-filter="side" aria-pressed="false" data-en="Sides &amp; Snacks (4)">私房小點 (4)</button>
+        <button type="button" class="filter-chip" data-filter="sauce" aria-pressed="false" data-en="Signature Sauce (1)">靈魂醬料 (1)</button>
+      </div>
 
       <!-- 料理展示網格 -->
       <div class="grid-3 dish-grid">
@@ -256,5 +244,27 @@
   </dialog>
 
   <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.dish-card[data-category]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach(function (c) {
+            var show = target === 'all' || c.getAttribute('data-category') === target;
+            c.classList.toggle('hidden', !show);
+            if (show) {
+              c.classList.add('in');
+              c.classList.remove('revealing');
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
